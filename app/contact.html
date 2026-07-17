@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — SynthVault | Get in Touch, Request a Demo</title>
+  <meta name="description" content="Contact SynthVault: request platform access, schedule a 30-minute demo with a live fidelity report, or explore API documentation and SDKs." />
+  <meta property="og:title" content="Contact SynthVault" />
+  <meta property="og:description" content="Request access, schedule a demo, or read the docs." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://synthvault.io/contact" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0f'/%3E%3Cpath d='M8 22V10l8 8v-8' stroke='%2300d4aa' stroke-width='2.5' fill='none' stroke-linecap='square'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo" aria-label="SynthVault home">
+        <svg class="nav__logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 18V6l8 8V6" stroke="#00d4aa" stroke-width="2.4" stroke-linecap="square"/>
+          <path d="M16 6h4v12h-4" stroke="#3b82f6" stroke-width="2.4" stroke-linecap="square"/>
+        </svg>
+        SYNTHVAULT
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="platform.html">Platform</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="security.html">Security</a>
+        <a href="contact.html#docs">Docs</a>
+      </nav>
+      <div class="nav__actions">
+        <a href="contact.html" class="btn btn--ghost btn--sm">Sign In</a>
+        <a href="contact.html" class="btn btn--outline btn--sm">Request Access</a>
+      </div>
+      <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu">
+    <a href="platform.html">Platform <span class="idx">01</span></a>
+    <a href="solutions.html">Solutions <span class="idx">02</span></a>
+    <a href="pricing.html">Pricing <span class="idx">03</span></a>
+    <a href="security.html">Security <span class="idx">04</span></a>
+    <a href="about.html">About <span class="idx">05</span></a>
+    <a href="contact.html">Contact <span class="idx">06</span></a>
+    <div class="mobile-menu__cta">
+      <a href="contact.html" class="btn btn--primary">Request Access</a>
+      <a href="contact.html" class="btn btn--ghost">Sign In</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero hero--page" style="min-height:44vh;">
+      <div class="container">
+        <p class="eyebrow reveal">Contact</p>
+        <h1 class="display-xl hero__title reveal" style="--reveal-delay:.08s">Get in touch.</h1>
+        <p class="lead reveal" style="--reveal-delay:.16s">
+          Response time: under 24 hours for technical inquiries, under 4 hours for enterprise.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT FORM + INFO ============ -->
+    <section class="section section--alt section--bordered">
+      <div class="container">
+        <div class="split split--wide-left" style="align-items:start;">
+          <!-- Form -->
+          <div>
+            <p class="subhead-label reveal">Send a Message</p>
+            <form class="form reveal" data-validate novalidate>
+              <div class="form__row">
+                <div class="form__field">
+                  <label class="form__label" for="email">Work Email <span class="req">*</span></label>
+                  <input class="form__input" type="email" id="email" name="email" placeholder="you@company.com" required />
+                  <span class="form__error">Please enter a valid work email.</span>
+                </div>
+                <div class="form__field">
+                  <label class="form__label" for="company">Company Name <span class="req">*</span></label>
+                  <input class="form__input" type="text" id="company" name="company" placeholder="Acme Corp" required />
+                  <span class="form__error">Company name is required.</span>
+                </div>
+              </div>
+              <div class="form__row">
+                <div class="form__field">
+                  <label class="form__label" for="industry">Industry <span class="req">*</span></label>
+                  <select class="form__select" id="industry" name="industry" required>
+                    <option value="">Select industry…</option>
+                    <option value="banking">Banking</option>
+                    <option value="healthcare">Healthcare</option>
+                    <option value="insurance">Insurance</option>
+                    <option value="government">Government</option>
+                    <option value="other">Other</option>
+                  </select>
+                  <span class="form__error">Please select your industry.</span>
+                </div>
+                <div class="form__field">
+                  <label class="form__label" for="team-size">Team Size <span class="req">*</span></label>
+                  <select class="form__select" id="team-size" name="team_size" required>
+                    <option value="">Select team size…</option>
+                    <option value="1-10">1–10</option>
+                    <option value="11-50">11–50</option>
+                    <option value="51-200">51–200</option>
+                    <option value="201-1000">201–1,000</option>
+                    <option value="1000+">1,000+</option>
+                  </select>
+                  <span class="form__error">Please select your team size.</span>
+                </div>
+              </div>
+              <div class="form__field">
+                <label class="form__label" for="use-case">Use Case <span class="req">*</span></label>
+                <textarea class="form__textarea" id="use-case" name="use_case" placeholder="Tell us what you're building and what data is blocking you…" required></textarea>
+                <span class="form__error">Please describe your use case.</span>
+              </div>
+              <div class="form__field">
+                <span class="form__label">Preferred Contact</span>
+                <div class="form__radio-group">
+                  <label class="form__radio"><input type="radio" name="preferred_contact" value="email" checked /> Email</label>
+                  <label class="form__radio"><input type="radio" name="preferred_contact" value="call" /> Call</label>
+                </div>
+              </div>
+              <button type="submit" class="btn btn--primary btn--lg">Send Message</button>
+              <div class="form__success" role="status">Message sent. We'll respond within 24 hours.</div>
+            </form>
+          </div>
+
+          <!-- Contact info -->
+          <div>
+            <p class="subhead-label reveal">Direct Lines</p>
+            <div class="pipeline reveal" style="--reveal-delay:.1s;">
+              <a href="mailto:hello@synthvault.io" class="pipeline__row"><span class="dot"></span>hello@synthvault.io<span class="tag">General</span></a>
+              <a href="mailto:sales@synthvault.io" class="pipeline__row"><span class="dot"></span>sales@synthvault.io<span class="tag">Sales</span></a>
+              <a href="mailto:security@synthvault.io" class="pipeline__row"><span class="dot"></span>security@synthvault.io<span class="tag">Security</span></a>
+            </div>
+            <p class="subhead-label mt-3 reveal">Office</p>
+            <div class="card reveal" style="--reveal-delay:.15s;border:1px solid var(--border);">
+              <p class="card__body" style="font-family:var(--font-mono);font-size:.88rem;">
+                100 Pine Street, Suite 400<br />
+                San Francisco, CA 94111<br />
+                United States
+              </p>
+            </div>
+            <div class="card mt-2 reveal" style="--reveal-delay:.2s;border:1px solid var(--border);">
+              <h3 class="card__title" style="font-size:.95rem;">Response Time</h3>
+              <p class="card__body">Technical inquiries: <strong class="text-accent">&lt; 24 hours</strong><br />Enterprise inquiries: <strong class="text-accent">&lt; 4 hours</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DEMO CTA ============ -->
+    <section class="cta-band">
+      <div class="container">
+        <h2 class="display-lg cta-band__title reveal">See a live fidelity report.</h2>
+        <p class="lead cta-band__sub reveal" style="--reveal-delay:.1s">
+          We'll connect to your schema and generate a sample dataset with full validation metrics.
+        </p>
+        <div class="reveal" style="--reveal-delay:.18s">
+          <a href="mailto:sales@synthvault.io?subject=Demo%20Request%20—%20SynthVault" class="btn btn--primary btn--lg">Schedule a 30-Minute Demo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DOCS TEASER ============ -->
+    <section class="section section--alt section--bordered" id="docs">
+      <div class="container">
+        <div class="split">
+          <div>
+            <p class="eyebrow reveal">Documentation</p>
+            <h2 class="display-lg reveal">Explore our API reference, SDKs, and integration guides.</h2>
+            <p class="lead mt-2 reveal" style="--reveal-delay:.1s">
+              Everything an engineer needs to go from schema to validated synthetic data in an afternoon.
+            </p>
+            <p class="mt-3 reveal" style="--reveal-delay:.16s">
+              <a href="mailto:hello@synthvault.io?subject=Docs%20Access%20Request" class="btn btn--ghost btn--lg" style="border:1px solid var(--border);">Read the Docs <span class="arrow">→</span></a>
+            </p>
+          </div>
+          <div class="doc-links">
+            <a href="mailto:hello@synthvault.io?subject=Python%20SDK%20Docs" class="doc-link reveal">
+              <div><p class="doc-link__name">Python SDK</p><p class="doc-link__desc">pip install synthvault</p></div>
+              <span class="arrow">→</span>
+            </a>
+            <a href="mailto:hello@synthvault.io?subject=REST%20API%20Reference" class="doc-link reveal" style="--reveal-delay:.08s">
+              <div><p class="doc-link__name">REST API</p><p class="doc-link__desc">Full endpoint reference</p></div>
+              <span class="arrow">→</span>
+            </a>
+            <a href="mailto:hello@synthvault.io?subject=Terraform%20Provider%20Docs" class="doc-link reveal" style="--reveal-delay:.16s">
+              <div><p class="doc-link__name">Terraform Provider</p><p class="doc-link__desc">Infrastructure as code</p></div>
+              <span class="arrow">→</span>
+            </a>
+            <a href="mailto:hello@synthvault.io?subject=CI%2FCD%20Examples" class="doc-link reveal" style="--reveal-delay:.24s">
+              <div><p class="doc-link__name">CI/CD Examples</p><p class="doc-link__desc">GitHub Actions, GitLab, Jenkins</p></div>
+              <span class="arrow">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="index.html" class="nav__logo">
+            <svg class="nav__logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6l8 8V6" stroke="#00d4aa" stroke-width="2.4" stroke-linecap="square"/>
+              <path d="M16 6h4v12h-4" stroke="#3b82f6" stroke-width="2.4" stroke-linecap="square"/>
+            </svg>
+            SYNTHVAULT
+          </a>
+          <p>Real data. Zero risk. The synthetic data infrastructure layer for regulated industries.</p>
+          <div class="footer__social">
+            <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.15c0 .3.21.67.8.55A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+            <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1.2 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.7 3.8H5.8L17.8 20z"/></svg></a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8.09h4.56V23H.22V8.09zM8.34 8.09h4.37v2.04h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.47 3.04 5.47 6.99V23h-4.55v-7.21c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.87-2.77 3.81V23H8.34V8.09z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer__col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="platform.html#ingestion">Ingestion</a></li>
+            <li><a href="platform.html#synthesis">Synthesis</a></li>
+            <li><a href="platform.html#validation">Validation</a></li>
+            <li><a href="platform.html#distribution">Distribution</a></li>
+            <li><a href="contact.html#docs">API</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="security.html">Security</a></li>
+            <li><a href="security.html#compliance">Compliance</a></li>
+            <li><a href="about.html#hiring">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="security.html">Privacy Policy</a></li>
+            <li><a href="security.html">Terms</a></li>
+            <li><a href="security.html#compliance">DPA</a></li>
+            <li><a href="security.html">Cookie Policy</a></li>
+            <li><a href="security.html#compliance">SOC 2 Report</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 SynthVault. All rights reserved.</span>
+        <span class="badges"><span>SOC 2 TYPE II</span><span>HIPAA BAA</span><span>GDPR</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
