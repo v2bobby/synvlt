@@ -4,76 +4,94 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Platform — SynthVault | Ingestion, Synthesis, Validation, Distribution</title>
+  <title>Platform | SynthVault | Ingestion, Synthesis, Validation, Distribution</title>
   <meta name="description"
     content="The SynthVault platform: from raw schema to validated synthetic data. Ingestion engine, AI synthesis core, statistical validation suite, and governed distribution layer." />
   <meta property="og:title" content="The SynthVault Platform" />
-  <meta property="og:description" content="From raw schema to validated synthetic data — one integrated system." />
+  <meta property="og:description" content="From raw schema to validated synthetic data: one integrated system." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://synthvault.io/platform" />
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27%230a0a0f%27/%3E%3Cpath d=%27M4 18V6l8 8V6%27 stroke=%27%2300d4aa%27 stroke-width=%272.4%27 stroke-linecap=%27square%27/%3E%3Cpath d=%27M16 6h4v12h-4%27 stroke=%27%233b82f6%27 stroke-width=%272.4%27 stroke-linecap=%27square%27/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#F4F4F1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0F1215" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27%2312161C%27/%3E%3Cpath d=%27M4 18V6l8 8V6%27 stroke=%27%2345CFAE%27 stroke-width=%272.4%27 stroke-linecap=%27square%27/%3E%3Cpath d=%27M16 6h4v12h-4%27 stroke=%27%23F4F4F1%27 stroke-width=%272.4%27 stroke-linecap=%27square%27/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300..700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('synthvault-theme-v1');
+        if (t === 'light' || t === 'dark') {
+          d.setAttribute('data-theme', t);
+          var c = t === 'dark' ? '#0F1215' : '#F4F4F1';
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c); });
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="nav">
     <div class="nav__inner">
       <a href="index.html" class="nav__logo" aria-label="SynthVault home">
-        <svg class="nav__logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M4 18V6l8 8V6" stroke="#00d4aa" stroke-width="2.4" stroke-linecap="square" />
-          <path d="M16 6h4v12h-4" stroke="#3b82f6" stroke-width="2.4" stroke-linecap="square" />
-        </svg>
-        SYNTHVAULT
+        <svg class="nav__logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path class="mark-a" d="M4 18V6l8 8V6" /><path class="mark-b" d="M16 6h4v12h-4" /></svg>
+        <span>SynthVault</span>
       </a>
       <nav class="nav__links" aria-label="Primary">
-        <a href="platform.html">Platform</a>
+        <a href="platform.html" aria-current="page">Platform</a>
         <a href="solutions.html">Solutions</a>
         <a href="pricing.html">Pricing</a>
         <a href="security.html">Security</a>
         <a href="contact.html#docs">Docs</a>
       </nav>
-      <div class="nav__actions">
-        <a href="contact.html" class="btn btn--ghost btn--sm">Sign In</a>
-        <a href="contact.html" class="btn btn--outline btn--sm">Request Access</a>
+      <div class="nav__end">
+        <div class="nav__actions">
+          <a href="contact.html" class="nav__signin">Sign in</a>
+          <a href="index.html#prototype" class="btn btn--primary btn--sm">Try the prototype</a>
+        </div>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" /></svg>
+        </button>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
+          <span></span><span></span>
+        </button>
       </div>
-      <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
     </div>
   </header>
 
-  <div class="mobile-menu">
-    <a href="platform.html">Platform <span class="idx">01</span></a>
-    <a href="solutions.html">Solutions <span class="idx">02</span></a>
-    <a href="pricing.html">Pricing <span class="idx">03</span></a>
-    <a href="security.html">Security <span class="idx">04</span></a>
-    <a href="about.html">About <span class="idx">05</span></a>
-    <a href="contact.html">Contact <span class="idx">06</span></a>
+  <div class="mobile-menu" id="site-menu">
+    <nav aria-label="Menu">
+      <a class="mobile-menu__link" style="--i:0" href="platform.html" aria-current="page">Platform</a>
+      <a class="mobile-menu__link" style="--i:1" href="solutions.html">Solutions</a>
+      <a class="mobile-menu__link" style="--i:2" href="pricing.html">Pricing</a>
+      <a class="mobile-menu__link" style="--i:3" href="security.html">Security</a>
+      <a class="mobile-menu__link" style="--i:4" href="about.html">About</a>
+      <a class="mobile-menu__link" style="--i:5" href="contact.html">Contact</a>
+    </nav>
     <div class="mobile-menu__cta">
-      <a href="contact.html" class="btn btn--primary">Request Access</a>
-      <a href="contact.html" class="btn btn--ghost">Sign In</a>
+      <a href="index.html#prototype" class="btn btn--primary btn--lg">Try the prototype</a>
+      <a href="contact.html" class="btn btn--outline btn--lg">Sign in</a>
     </div>
   </div>
 
-  <main>
+  <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero hero--page">
       <div class="container">
-        <p class="eyebrow reveal">Platform</p>
         <h1 class="display-xl hero__title reveal" style="--reveal-delay:.08s">The SynthVault Platform</h1>
         <p class="lead reveal" style="--reveal-delay:.16s">
-          From raw schema to validated synthetic data — one integrated system.
+          From raw schema to validated synthetic data: one integrated system.
         </p>
         <div class="hero__cta reveal" style="--reveal-delay:.24s">
-          <a href="contact.html" class="btn btn--primary btn--lg">Request Access</a>
-          <a href="#ingestion" class="btn btn--ghost btn--lg">Explore the Stack <span class="arrow">↓</span></a>
+          <a href="index.html#prototype" class="btn btn--primary btn--lg">Try the prototype</a>
+          <a href="#ingestion" class="btn btn--ghost btn--lg">Explore the stack <svg class="arrow arrow--down" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v10.5M4 9l4 4 4-4" /></svg></a>
         </div>
       </div>
     </section>
@@ -81,40 +99,32 @@
     <!-- ============ 01 INGESTION ENGINE ============ -->
     <section class="section section--alt section--bordered" id="ingestion">
       <div class="container">
-        <div class="marker reveal">
-          <span class="marker__num">01</span>
-          <span class="marker__rule"></span>
-          <span class="marker__label">Ingestion Engine</span>
-        </div>
+        <p class="rail reveal">Ingestion Engine</p>
         <div class="split">
           <div>
             <h2 class="display-lg reveal">Connect anything. Understand it instantly.</h2>
             <p class="lead mt-2 reveal" style="--reveal-delay:.1s">
-              The Ingestion Engine reads your source systems and builds a complete structural model —
-              schemas, foreign keys, constraints, and cross-table relationships — automatically.
+              The Ingestion Engine reads your source systems and builds a complete structural model (schemas, foreign keys, constraints, and cross-table relationships) automatically.
               Structured, semi-structured, and time-series data are all first-class citizens.
             </p>
             <ul class="check-list mt-2 reveal" style="--reveal-delay:.18s">
-              <li><span class="check">✓</span><span><strong>Automatic schema detection</strong> — column types,
-                  cardinalities, null patterns, and inferred semantics.</span></li>
-              <li><span class="check">✓</span><span><strong>Relationship mapping</strong> — foreign keys and referential
-                  constraints discovered and preserved across tables.</span></li>
-              <li><span class="check">✓</span><span><strong>Read-only by design</strong> — the engine never writes to
-                  your source systems.</span></li>
+              <li><strong>Automatic schema detection</strong><span>column types, cardinalities, null patterns, and inferred semantics.</span></li>
+              <li><strong>Relationship mapping</strong><span>foreign keys and referential constraints discovered and preserved across tables.</span></li>
+              <li><strong>Read-only by design</strong><span>the engine never writes to your source systems.</span></li>
             </ul>
           </div>
           <div class="reveal" style="--reveal-delay:.15s">
-            <p class="subhead-label">Supported Sources</p>
+            <p class="subhead-label">Supported sources</p>
             <div class="pipeline">
-              <div class="pipeline__row"><span class="dot"></span>Snowflake<span class="tag">Warehouse</span></div>
-              <div class="pipeline__row"><span class="dot"></span>BigQuery<span class="tag">Warehouse</span></div>
-              <div class="pipeline__row"><span class="dot"></span>Postgres<span class="tag">Database</span></div>
-              <div class="pipeline__row"><span class="dot"></span>MySQL<span class="tag">Database</span></div>
-              <div class="pipeline__row"><span class="dot"></span>S3<span class="tag">Object Store</span></div>
-              <div class="pipeline__row"><span class="dot"></span>Kafka<span class="tag">Streaming</span></div>
-              <div class="pipeline__row"><span class="dot"></span>Databricks<span class="tag">Lakehouse</span></div>
+              <div class="pipeline__row">Snowflake<span class="tag">Warehouse</span></div>
+              <div class="pipeline__row">BigQuery<span class="tag">Warehouse</span></div>
+              <div class="pipeline__row">Postgres<span class="tag">Database</span></div>
+              <div class="pipeline__row">MySQL<span class="tag">Database</span></div>
+              <div class="pipeline__row">S3<span class="tag">Object store</span></div>
+              <div class="pipeline__row">Kafka<span class="tag">Streaming</span></div>
+              <div class="pipeline__row">Databricks<span class="tag">Lakehouse</span></div>
             </div>
-            <p class="text-dim mt-1" style="font-size:.82rem;font-family:var(--font-mono);">+ CSV, Parquet, JSON, and
+            <p class="list-note">+ CSV, Parquet, JSON, and
               Avro flat files</p>
           </div>
         </div>
@@ -124,21 +134,14 @@
     <!-- ============ 02 SYNTHESIS CORE ============ -->
     <section class="section" id="synthesis">
       <div class="container">
-        <div class="marker reveal">
-          <span class="marker__num">02</span>
-          <span class="marker__rule"></span>
-          <span class="marker__label">Synthesis Core</span>
-        </div>
+        <p class="rail reveal">Synthesis Core</p>
         <div class="split split--wide-right">
           <div class="reveal" style="--reveal-delay:.15s">
             <div class="code-block">
               <div class="code-block__bar">
-                <span class="code-block__dot"></span>
-                <span class="code-block__dot"></span>
-                <span class="code-block__dot"></span>
                 <span class="code-block__name">generate.py</span>
               </div>
-              <pre><span class="tok-kw">from</span> synthvault <span class="tok-kw">import</span> Client
+              <pre tabindex="0" aria-label="Example: generate.py"><span class="tok-kw">from</span> synthvault <span class="tok-kw">import</span> Client
 
 sv = <span class="tok-fn">Client</span>(api_key=<span class="tok-str">"..."</span>)
 
@@ -156,7 +159,7 @@ report = dataset.<span class="tok-fn">validate</span>()
           <div>
             <h2 class="display-lg reveal">The right model, chosen for you.</h2>
             <p class="lead mt-2 reveal" style="--reveal-delay:.1s">
-              CTGAN, TVAE, CopulaGAN, or diffusion models — the Synthesis Core profiles your data and
+              CTGAN, TVAE, CopulaGAN, or diffusion models: the Synthesis Core profiles your data and
               auto-selects the optimal architecture, then tunes hyperparameters against fidelity targets.
               Categorical, numerical, temporal, and free-text columns are handled natively.
             </p>
@@ -165,9 +168,9 @@ report = dataset.<span class="tok-fn">validate</span>()
                 class="tag">Diffusion</span><span class="tag">Tabular Transformers</span>
             </div>
             <p class="mt-2 reveal" style="--reveal-delay:.24s">
-              <strong class="text-accent" style="font-family:var(--font-mono);font-size:.9rem;">No ML expertise
+              <strong class="text-accent">No ML expertise
                 required.</strong>
-              <span class="text-muted" style="font-size:.95rem;"> The system selects and tunes the optimal model.</span>
+              <span class="text-muted"> The system selects and tunes the optimal model.</span>
             </p>
           </div>
         </div>
@@ -177,11 +180,7 @@ report = dataset.<span class="tok-fn">validate</span>()
     <!-- ============ 03 VALIDATION SUITE ============ -->
     <section class="section section--alt section--bordered" id="validation">
       <div class="container">
-        <div class="marker reveal">
-          <span class="marker__num">03</span>
-          <span class="marker__rule"></span>
-          <span class="marker__label">Validation Suite</span>
-        </div>
+        <p class="rail reveal">Validation Suite</p>
         <div class="split">
           <div>
             <h2 class="display-lg reveal">Prove fidelity. Prove privacy. Before anyone touches the data.</h2>
@@ -190,18 +189,15 @@ report = dataset.<span class="tok-fn">validate</span>()
               privacy tests, generated automatically and exportable for compliance review.
             </p>
             <ul class="check-list mt-2 reveal" style="--reveal-delay:.18s">
-              <li><span class="check">✓</span><span><strong>Fidelity metrics</strong> — KL divergence, KS tests, and
-                  correlation matrix comparison against source.</span></li>
-              <li><span class="check">✓</span><span><strong>Privacy leakage tests</strong> — membership inference,
-                  attribute disclosure, and reconstruction attack simulation.</span></li>
-              <li><span class="check">✓</span><span><strong>Drift detection</strong> — continuous monitoring of
-                  synthetic output against evolving source distributions.</span></li>
+              <li><strong>Fidelity metrics</strong><span>KL divergence, KS tests, and correlation matrix comparison against source.</span></li>
+              <li><strong>Privacy leakage tests</strong><span>membership inference, attribute disclosure, and reconstruction attack simulation.</span></li>
+              <li><strong>Drift detection</strong><span>continuous monitoring of synthetic output against evolving source distributions.</span></li>
             </ul>
           </div>
           <div class="dash reveal" style="--reveal-delay:.15s">
             <div class="dash__bar">
-              <span>VALIDATION REPORT — users_synth_v3</span>
-              <span class="dash__status">PASSED</span>
+              <span>Validation report: users_synth_v3</span>
+              <span class="dash__meta"><span class="tag-label">Illustrative</span><span class="dash__status">Passed</span></span>
             </div>
             <div class="dash__grid">
               <div class="dash__cell">
@@ -220,22 +216,22 @@ report = dataset.<span class="tok-fn">validate</span>()
             <div class="dash__bars">
               <div class="dash__bar-row"><span>age</span>
                 <div class="dash__track">
-                  <div class="dash__fill" data-fill="99"></div>
+                  <div class="dash__fill" style="--fill:0.99"></div>
                 </div><span>0.992</span>
               </div>
               <div class="dash__bar-row"><span>income</span>
                 <div class="dash__track">
-                  <div class="dash__fill" data-fill="98"></div>
+                  <div class="dash__fill" style="--fill:0.98"></div>
                 </div><span>0.985</span>
               </div>
               <div class="dash__bar-row"><span>region</span>
                 <div class="dash__track">
-                  <div class="dash__fill" data-fill="100"></div>
+                  <div class="dash__fill" style="--fill:1"></div>
                 </div><span>0.999</span>
               </div>
               <div class="dash__bar-row"><span>churn_flag</span>
                 <div class="dash__track">
-                  <div class="dash__fill" data-fill="97"></div>
+                  <div class="dash__fill" style="--fill:0.97"></div>
                 </div><span>0.971</span>
               </div>
             </div>
@@ -247,22 +243,17 @@ report = dataset.<span class="tok-fn">validate</span>()
     <!-- ============ 04 DISTRIBUTION LAYER ============ -->
     <section class="section" id="distribution">
       <div class="container">
-        <div class="marker reveal">
-          <span class="marker__num">04</span>
-          <span class="marker__rule"></span>
-          <span class="marker__label">Distribution Layer</span>
-        </div>
+        <p class="rail reveal">Distribution Layer</p>
         <div class="split split--wide-right">
           <div class="reveal" style="--reveal-delay:.15s">
-            <p class="subhead-label">SynthVault Feeds</p>
+            <p class="subhead-label">SynthVault feeds</p>
             <div class="pipeline">
-              <div class="pipeline__row"><span class="dot"></span>ML Training Pipelines<span class="tag">Airflow /
+              <div class="pipeline__row">ML Training Pipelines<span class="tag">Airflow /
                   Kubeflow</span></div>
-              <div class="pipeline__row"><span class="dot"></span>Staging &amp; Dev Databases<span class="tag">Direct
-                  Push</span></div>
-              <div class="pipeline__row"><span class="dot"></span>Vendor Sandboxes<span class="tag">Scoped Access</span>
+              <div class="pipeline__row">Staging &amp; Dev Databases<span class="tag">Direct push</span></div>
+              <div class="pipeline__row">Vendor Sandboxes<span class="tag">Scoped access</span>
               </div>
-              <div class="pipeline__row"><span class="dot"></span>CI/CD Test Fixtures<span class="tag">REST API</span>
+              <div class="pipeline__row">CI/CD Test Fixtures<span class="tag">REST API</span>
               </div>
             </div>
           </div>
@@ -271,15 +262,12 @@ report = dataset.<span class="tok-fn">validate</span>()
             <p class="lead mt-2 reveal" style="--reveal-delay:.1s">
               Export to Parquet or CSV, push directly to warehouses, or stream through the API.
               Webhook notifications keep pipelines in sync, and role-based access controls decide
-              exactly who sees what — with a full audit trail behind every export.
+              exactly who sees what, with a full audit trail behind every export.
             </p>
             <ul class="check-list mt-2 reveal" style="--reveal-delay:.18s">
-              <li><span class="check">✓</span><span><strong>Formats</strong> — Parquet, CSV, JSON, or direct warehouse
-                  push.</span></li>
-              <li><span class="check">✓</span><span><strong>Orchestration</strong> — native integrations for Airflow,
-                  Prefect, and Kubeflow.</span></li>
-              <li><span class="check">✓</span><span><strong>Governance</strong> — RBAC, scoped API keys, webhook events,
-                  immutable audit logs.</span></li>
+              <li><strong>Formats</strong><span>Parquet, CSV, JSON, or direct warehouse push.</span></li>
+              <li><strong>Orchestration</strong><span>native integrations for Airflow, Prefect, and Kubeflow.</span></li>
+              <li><strong>Governance</strong><span>RBAC, scoped API keys, webhook events, immutable audit logs.</span></li>
             </ul>
           </div>
         </div>
@@ -289,8 +277,8 @@ report = dataset.<span class="tok-fn">validate</span>()
     <!-- ============ SECURITY & COMPLIANCE ============ -->
     <section class="section section--alt section--bordered">
       <div class="container">
+        <p class="rail reveal">Deployment &amp; compliance</p>
         <div class="section-head">
-          <p class="eyebrow reveal">Deployment &amp; Compliance</p>
           <h2 class="display-lg reveal">Your environment. Your rules.</h2>
         </div>
         <div class="grid grid--4">
@@ -304,17 +292,17 @@ report = dataset.<span class="tok-fn">validate</span>()
               plans.</p>
           </div>
           <div class="card card--topline reveal" style="--reveal-delay:.2s">
-            <h3 class="card__title">Zero Data Retention</h3>
+            <h3 class="card__title">Zero data retention</h3>
             <p class="card__body">Source data never persists in SynthVault infrastructure. Cloud jobs run in ephemeral
               containers.</p>
           </div>
           <div class="card card--topline reveal" style="--reveal-delay:.3s">
-            <h3 class="card__title">Encryption Everywhere</h3>
+            <h3 class="card__title">Encryption everywhere</h3>
             <p class="card__body">AES-256 at rest, TLS 1.3 in transit. On-premise and VPC deployment options.</p>
           </div>
         </div>
         <p class="mt-3 reveal">
-          <a class="link-arrow" href="security.html">Read the full security posture <span class="arrow">→</span></a>
+          <a class="link-arrow" href="security.html">Read the full security posture <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg></a>
         </p>
       </div>
     </section>
@@ -324,10 +312,10 @@ report = dataset.<span class="tok-fn">validate</span>()
       <div class="container">
         <h2 class="display-lg cta-band__title reveal">See the platform on your own schema.</h2>
         <p class="lead cta-band__sub reveal" style="--reveal-delay:.1s">
-          Connect a source, generate a dataset, and review the validation report — in one session.
+          Connect a source, generate a dataset, and review the validation report, in one session.
         </p>
         <div class="reveal" style="--reveal-delay:.18s">
-          <a href="contact.html" class="btn btn--primary btn--lg">Request Access</a>
+          <a href="index.html#prototype" class="btn btn--primary btn--lg">Try the prototype</a>
         </div>
       </div>
     </section>
@@ -338,35 +326,33 @@ report = dataset.<span class="tok-fn">validate</span>()
       <div class="footer__grid">
         <div class="footer__brand">
           <a href="index.html" class="nav__logo">
-            <svg class="nav__logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M4 18V6l8 8V6" stroke="#00d4aa" stroke-width="2.4" stroke-linecap="square" />
-              <path d="M16 6h4v12h-4" stroke="#3b82f6" stroke-width="2.4" stroke-linecap="square" />
-            </svg>
-            SYNTHVAULT
+            <svg class="nav__logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path class="mark-a" d="M4 18V6l8 8V6" /><path class="mark-b" d="M16 6h4v12h-4" /></svg>
+            <span>SynthVault</span>
           </a>
           <p>Real data. Zero risk. The synthetic data infrastructure layer for regulated industries.</p>
-          <p>Sheriffudeen Sulaimon <br> Founder & CEO SynthVault <br> sheriffudeen.s@synthvault.org</p>
-
+          <p class="footer__person">Sheriffudeen Sulaimon<br />Founder &amp; CEO SynthVault<br /><a
+              href="mailto:sheriffudeen.s@synthvault.org">sheriffudeen.s@synthvault.org</a></p>
+          <a href="index.html#prototype" class="btn btn--primary">Try the prototype</a>
           <div class="footer__social">
             <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"
-                fill="currentColor">
+                fill="currentColor" aria-hidden="true">
                 <path
                   d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.15c0 .3.21.67.8.55A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z" />
               </svg></a>
             <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter"><svg viewBox="0 0 24 24"
-                fill="currentColor">
+                fill="currentColor" aria-hidden="true">
                 <path
                   d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1.2 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.7 3.8H5.8L17.8 20z" />
               </svg></a>
             <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"
-                fill="currentColor">
+                fill="currentColor" aria-hidden="true">
                 <path
                   d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8.09h4.56V23H.22V8.09zM8.34 8.09h4.37v2.04h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.47 3.04 5.47 6.99V23h-4.55v-7.21c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.87-2.77 3.81V23H8.34V8.09z" />
               </svg></a>
           </div>
         </div>
         <div class="footer__col">
-          <h4>Platform</h4>
+          <h2>Platform</h2>
           <ul>
             <li><a href="platform.html#ingestion">Ingestion</a></li>
             <li><a href="platform.html#synthesis">Synthesis</a></li>
@@ -376,7 +362,7 @@ report = dataset.<span class="tok-fn">validate</span>()
           </ul>
         </div>
         <div class="footer__col">
-          <h4>Company</h4>
+          <h2>Company</h2>
           <ul>
             <li><a href="about.html">About</a></li>
             <li><a href="security.html">Security</a></li>
@@ -386,7 +372,7 @@ report = dataset.<span class="tok-fn">validate</span>()
           </ul>
         </div>
         <div class="footer__col">
-          <h4>Legal</h4>
+          <h2>Legal</h2>
           <ul>
             <li><a href="security.html">Privacy Policy</a></li>
             <li><a href="security.html">Terms</a></li>
@@ -397,8 +383,8 @@ report = dataset.<span class="tok-fn">validate</span>()
         </div>
       </div>
       <div class="footer__bottom">
-        <span>© 2026 SynthVault. All rights reserved.</span>
-        <span class="badges"><span>SOC 2 TYPE II</span><span>HIPAA BAA</span><span>GDPR</span></span>
+        <span>&copy; <span data-year>2026</span> SynthVault. All rights reserved.</span>
+        <span class="badges"><span>SOC 2 Type II</span><span>HIPAA BAA</span><span>GDPR</span></span>
       </div>
     </div>
   </footer>

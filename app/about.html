@@ -4,33 +4,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About — SynthVault | Built on Data That Never Existed</title>
+  <title>About | SynthVault | Built on Data That Never Existed</title>
   <meta name="description"
     content="SynthVault was founded in 2025 by privacy researchers, ML engineers, and former compliance leaders. We build the infrastructure that lets organizations create infinite, privacy-safe data." />
   <meta property="og:title" content="About SynthVault" />
   <meta property="og:description" content="The best AI is built on data that never existed." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://synthvault.io/about" />
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27%230a0a0f%27/%3E%3Cpath d=%27M4 18V6l8 8V6%27 stroke=%27%2300d4aa%27 stroke-width=%272.4%27 stroke-linecap=%27square%27/%3E%3Cpath d=%27M16 6h4v12h-4%27 stroke=%27%233b82f6%27 stroke-width=%272.4%27 stroke-linecap=%27square%27/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#F4F4F1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0F1215" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27%2312161C%27/%3E%3Cpath d=%27M4 18V6l8 8V6%27 stroke=%27%2345CFAE%27 stroke-width=%272.4%27 stroke-linecap=%27square%27/%3E%3Cpath d=%27M16 6h4v12h-4%27 stroke=%27%23F4F4F1%27 stroke-width=%272.4%27 stroke-linecap=%27square%27/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300..700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('synthvault-theme-v1');
+        if (t === 'light' || t === 'dark') {
+          d.setAttribute('data-theme', t);
+          var c = t === 'dark' ? '#0F1215' : '#F4F4F1';
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c); });
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="nav">
     <div class="nav__inner">
       <a href="index.html" class="nav__logo" aria-label="SynthVault home">
-        <svg class="nav__logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M4 18V6l8 8V6" stroke="#00d4aa" stroke-width="2.4" stroke-linecap="square" />
-          <path d="M16 6h4v12h-4" stroke="#3b82f6" stroke-width="2.4" stroke-linecap="square" />
-        </svg>
-        SYNTHVAULT
+        <svg class="nav__logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path class="mark-a" d="M4 18V6l8 8V6" /><path class="mark-b" d="M16 6h4v12h-4" /></svg>
+        <span>SynthVault</span>
       </a>
       <nav class="nav__links" aria-label="Primary">
         <a href="platform.html">Platform</a>
@@ -39,34 +51,40 @@
         <a href="security.html">Security</a>
         <a href="contact.html#docs">Docs</a>
       </nav>
-      <div class="nav__actions">
-        <a href="contact.html" class="btn btn--ghost btn--sm">Sign In</a>
-        <a href="contact.html" class="btn btn--outline btn--sm">Request Access</a>
+      <div class="nav__end">
+        <div class="nav__actions">
+          <a href="contact.html" class="nav__signin">Sign in</a>
+          <a href="index.html#prototype" class="btn btn--primary btn--sm">Try the prototype</a>
+        </div>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" /></svg>
+        </button>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
+          <span></span><span></span>
+        </button>
       </div>
-      <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
     </div>
   </header>
 
-  <div class="mobile-menu">
-    <a href="platform.html">Platform <span class="idx">01</span></a>
-    <a href="solutions.html">Solutions <span class="idx">02</span></a>
-    <a href="pricing.html">Pricing <span class="idx">03</span></a>
-    <a href="security.html">Security <span class="idx">04</span></a>
-    <a href="about.html">About <span class="idx">05</span></a>
-    <a href="contact.html">Contact <span class="idx">06</span></a>
+  <div class="mobile-menu" id="site-menu">
+    <nav aria-label="Menu">
+      <a class="mobile-menu__link" style="--i:0" href="platform.html">Platform</a>
+      <a class="mobile-menu__link" style="--i:1" href="solutions.html">Solutions</a>
+      <a class="mobile-menu__link" style="--i:2" href="pricing.html">Pricing</a>
+      <a class="mobile-menu__link" style="--i:3" href="security.html">Security</a>
+      <a class="mobile-menu__link" style="--i:4" href="about.html" aria-current="page">About</a>
+      <a class="mobile-menu__link" style="--i:5" href="contact.html">Contact</a>
+    </nav>
     <div class="mobile-menu__cta">
-      <a href="contact.html" class="btn btn--primary">Request Access</a>
-      <a href="contact.html" class="btn btn--ghost">Sign In</a>
+      <a href="index.html#prototype" class="btn btn--primary btn--lg">Try the prototype</a>
+      <a href="contact.html" class="btn btn--outline btn--lg">Sign in</a>
     </div>
   </div>
 
-  <main>
+  <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero hero--page">
       <div class="container">
-        <p class="eyebrow reveal">About</p>
         <h1 class="display-xl hero__title reveal" style="--reveal-delay:.08s">We believe the best AI is built on data
           that never existed.</h1>
       </div>
@@ -74,17 +92,13 @@
 
     <!-- ============ MISSION ============ -->
     <section class="section section--alt section--bordered">
-      <div class="container maxw-720">
-        <div class="marker reveal">
-          <span class="marker__num">01</span>
-          <span class="marker__rule"></span>
-          <span class="marker__label">Mission</span>
-        </div>
-        <h2 class="display-md reveal">The bottleneck in enterprise AI is not compute or talent — it is access to data.
+      <div class="container">
+        <p class="rail reveal">Mission</p>
+        <h2 class="display-md reveal">The bottleneck in enterprise AI is not compute or talent: it is access to data.
         </h2>
         <p class="lead mt-2 reveal" style="--reveal-delay:.1s">
           SynthVault was founded on a simple premise: the bottleneck in enterprise AI is not compute or
-          talent — it is access to data. We build the infrastructure that lets organizations create
+          talent: it is access to data. We build the infrastructure that lets organizations create
           infinite, privacy-safe data without compromising a single real record.
         </p>
       </div>
@@ -93,13 +107,9 @@
     <!-- ============ STORY ============ -->
     <section class="section">
       <div class="container">
+        <p class="rail reveal">Our story</p>
         <div class="split">
           <div>
-            <div class="marker reveal">
-              <span class="marker__num">02</span>
-              <span class="marker__rule"></span>
-              <span class="marker__label">Our Story</span>
-            </div>
             <h2 class="display-md reveal">Founded by the people who watched projects die in legal review.</h2>
             <p class="lead mt-2 reveal" style="--reveal-delay:.1s">
               SynthVault was founded in 2025 by a team of privacy researchers, ML engineers, and former
@@ -107,21 +117,21 @@
               were two regional banks and a health system. Now serving 50+ regulated organizations.
             </p>
           </div>
-          <div class="stats-row reveal" style="--reveal-delay:.15s;grid-template-columns:repeat(2,1fr);">
-            <div class="stat" style="border-left:none;">
-              <div class="stat__value"><span data-count="2025">0</span></div>
+          <div class="stats-row reveal" style="--reveal-delay:.15s">
+            <div class="stat">
+              <div class="stat__value">2025</div>
               <div class="stat__label">Founded</div>
             </div>
             <div class="stat">
-              <div class="stat__value"><span data-count="50">0</span><span class="suffix">+</span></div>
+              <div class="stat__value">50<span class="suffix">+</span></div>
               <div class="stat__label">Regulated organizations</div>
             </div>
-            <div class="stat" style="border-left:none;border-top:1px solid var(--border);">
-              <div class="stat__value"><span data-count="12">0</span></div>
+            <div class="stat">
+              <div class="stat__value">12</div>
               <div class="stat__label">Team members</div>
             </div>
-            <div class="stat" style="border-top:1px solid var(--border);">
-              <div class="stat__value"><span data-count="10">0</span><span class="suffix">B+</span></div>
+            <div class="stat">
+              <div class="stat__value">10<span class="suffix">B+</span></div>
               <div class="stat__label">Rows generated</div>
             </div>
           </div>
@@ -132,32 +142,24 @@
     <!-- ============ VALUES ============ -->
     <section class="section section--alt section--bordered">
       <div class="container">
-        <div class="marker reveal">
-          <span class="marker__num">03</span>
-          <span class="marker__rule"></span>
-          <span class="marker__label">Values</span>
-        </div>
+        <p class="rail reveal">Values</p>
         <div class="section-head">
           <h2 class="display-lg reveal">What we optimize for.</h2>
         </div>
         <div class="grid grid--4">
           <div class="card card--topline reveal">
-            <span class="card__num">V-01</span>
-            <h3 class="card__title">Privacy by Design</h3>
+            <h3 class="card__title">Privacy by design</h3>
             <p class="card__body">Not an afterthought. Embedded in every layer, from model training to export APIs.</p>
           </div>
           <div class="card card--topline reveal" style="--reveal-delay:.1s">
-            <span class="card__num">V-02</span>
-            <h3 class="card__title">Statistical Rigor</h3>
+            <h3 class="card__title">Statistical rigor</h3>
             <p class="card__body">If the synthetic data is not faithful, it is useless. We measure everything.</p>
           </div>
           <div class="card card--topline reveal" style="--reveal-delay:.2s">
-            <span class="card__num">V-03</span>
             <h3 class="card__title">Transparency</h3>
             <p class="card__body">Open validation reports, open methodology, no black boxes.</p>
           </div>
           <div class="card card--topline reveal" style="--reveal-delay:.3s">
-            <span class="card__num">V-04</span>
             <h3 class="card__title">Empowerment</h3>
             <p class="card__body">Give data teams the freedom to build without waiting for legal approval.</p>
           </div>
@@ -168,8 +170,8 @@
     <!-- ============ FOUNDER ============ -->
     <section class="section">
       <div class="container">
-        <div class="section-head center maxw-720" style="margin-left:auto;margin-right:auto;">
-          <p class="eyebrow reveal">Founder</p>
+        <p class="rail reveal">Founder</p>
+        <div class="section-head">
           <h2 class="display-lg reveal">The person behind the platform.</h2>
         </div>
         <div class="founder-card reveal">
@@ -178,14 +180,14 @@
           <p class="founder-card__title">Founder &amp; CEO</p>
           <p class="founder-card__bio">
             Privacy-preserving ML researcher and engineer. Spent years watching data science teams at
-            regulated organizations stall in legal review — then built SynthVault to eliminate the
+            regulated organizations stall in legal review, then built SynthVault to eliminate the
             bottleneck he experienced firsthand: access to data that is safe to use.
           </p>
-          <p class="mb-1" style="font-family:var(--font-mono);font-size:.82rem;color:var(--text-secondary);">
+          <p class="mb-1">
             <a href="mailto:sheriffudeen.s@synthvault.org" class="text-accent">sheriffudeen.s@synthvault.org</a>
           </p>
           <a href="https://www.linkedin.com/in/sulaimon-sheriffudeen-bb1361335" target="_blank" rel="noopener"
-            class="link-arrow" style="justify-content:center;">LinkedIn <span class="arrow">→</span></a>
+            class="link-arrow">LinkedIn <svg class="arrow arrow--ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" /></svg></a>
         </div>
       </div>
     </section>
@@ -193,27 +195,22 @@
     <!-- ============ TEAM ============ -->
     <section class="section section--alt section--bordered" id="hiring">
       <div class="container">
-        <div class="marker reveal">
-          <span class="marker__num">04</span>
-          <span class="marker__rule"></span>
-          <span class="marker__label">Team</span>
-        </div>
+        <p class="rail reveal">Team</p>
         <div class="split">
           <div>
             <h2 class="display-md reveal">Small team. Deep bench.</h2>
             <p class="lead mt-2 reveal" style="--reveal-delay:.1s">
-              12 team members across Engineering, ML Research, Customer Success, and Legal Ops —
-              every one of them hired for experience inside regulated environments.
+              12 team members across Engineering, ML Research, Customer Success, and Legal Ops, every one of them hired for experience inside regulated environments.
             </p>
           </div>
           <div>
-            <p class="subhead-label reveal">We're Hiring</p>
-            <div class="pipeline reveal" style="--reveal-delay:.12s;">
-              <a href="contact.html" class="pipeline__row"><span class="dot"></span>Senior ML Engineer<span
+            <p class="subhead-label reveal">We’re hiring</p>
+            <div class="pipeline reveal" style="--reveal-delay:.12s">
+              <a href="contact.html" class="pipeline__row">Senior ML Engineer<span
                   class="tag">Remote / SF</span></a>
-              <a href="contact.html" class="pipeline__row"><span class="dot"></span>Platform Engineer<span
+              <a href="contact.html" class="pipeline__row">Platform Engineer<span
                   class="tag">Remote / SF</span></a>
-              <a href="contact.html" class="pipeline__row"><span class="dot"></span>Solutions Architect<span
+              <a href="contact.html" class="pipeline__row">Solutions Architect<span
                   class="tag">NYC / SF</span></a>
             </div>
           </div>
@@ -224,33 +221,30 @@
     <!-- ============ INVESTORS ============ -->
     <section class="section">
       <div class="container">
+        <p class="rail reveal">Investors</p>
         <div class="section-head">
-          <p class="eyebrow reveal">Investors</p>
-          <h2 class="display-md reveal">Backed by leading privacy-tech and infrastructure VCs.</h2>
+          <h2 class="display-md reveal">Backed by leading <span class="nowrap">privacy-tech</span> and infrastructure VCs.</h2>
         </div>
         <div class="grid grid--3">
-          <div class="card center reveal">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-              style="width:28px;height:28px;margin:0 auto .8rem;color:var(--accent);">
+          <div class="card reveal">
+            <svg class="card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
               <path d="M12 3l9 9-9 9-9-9z" />
             </svg>
-            <h3 class="card__title" style="font-family:var(--font-mono);letter-spacing:.08em;">KERNEL CAPITAL</h3>
+            <h3 class="card__title">Kernel Capital</h3>
             <p class="card__body">Privacy-tech infrastructure. Seed lead.</p>
           </div>
-          <div class="card center reveal" style="--reveal-delay:.1s">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-              style="width:28px;height:28px;margin:0 auto .8rem;color:var(--accent-blue);">
+          <div class="card reveal" style="--reveal-delay:.1s">
+            <svg class="card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
               <circle cx="12" cy="12" r="9" />
             </svg>
-            <h3 class="card__title" style="font-family:var(--font-mono);letter-spacing:.08em;">HALOCENE VENTURES</h3>
+            <h3 class="card__title">Halocene Ventures</h3>
             <p class="card__body">Enterprise data platforms. Series A.</p>
           </div>
-          <div class="card center reveal" style="--reveal-delay:.2s">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-              style="width:28px;height:28px;margin:0 auto .8rem;color:var(--accent);">
+          <div class="card reveal" style="--reveal-delay:.2s">
+            <svg class="card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
               <rect x="4" y="4" width="16" height="16" />
             </svg>
-            <h3 class="card__title" style="font-family:var(--font-mono);letter-spacing:.08em;">NORTHGATE PARTNERS</h3>
+            <h3 class="card__title">Northgate Partners</h3>
             <p class="card__body">Regulated-industry software. Series A.</p>
           </div>
         </div>
@@ -260,28 +254,28 @@
     <!-- ============ PRESS ============ -->
     <section class="section section--alt section--bordered">
       <div class="container">
+        <p class="rail reveal">Press</p>
         <div class="section-head">
-          <p class="eyebrow reveal">Press</p>
           <h2 class="display-md reveal">In the news.</h2>
         </div>
         <div class="grid grid--3">
           <div class="card reveal">
-            <span class="card__num">MAR 2026</span>
+            <p class="card__date">Mar 2026</p>
             <h3 class="card__title">The Data Infrastructure Review</h3>
-            <p class="card__body">"SynthVault is turning synthetic data from a research curiosity into production
-              infrastructure for regulated industries."</p>
+            <p class="card__body">“SynthVault is turning synthetic data from a research curiosity into production
+              infrastructure for regulated industries.”</p>
           </div>
           <div class="card reveal" style="--reveal-delay:.1s">
-            <span class="card__num">JAN 2026</span>
+            <p class="card__date">Jan 2026</p>
             <h3 class="card__title">Enterprise AI Weekly</h3>
-            <p class="card__body">"The differential privacy reports SynthVault generates are the first we've seen that
-              compliance teams accept without pushback."</p>
+            <p class="card__body">“The differential privacy reports SynthVault generates are the first we’ve seen that
+              compliance teams accept without pushback.”</p>
           </div>
           <div class="card reveal" style="--reveal-delay:.2s">
-            <span class="card__num">NOV 2025</span>
+            <p class="card__date">Nov 2025</p>
             <h3 class="card__title">FinTech Systems Journal</h3>
-            <p class="card__body">"Two regional banks and a health system signed on before launch. SynthVault's growth
-              across banking and healthcare is one to watch."</p>
+            <p class="card__body">“Two regional banks and a health system signed on before launch. SynthVault’s growth
+              across banking and healthcare is one to watch.”</p>
           </div>
         </div>
       </div>
@@ -292,10 +286,10 @@
       <div class="container">
         <h2 class="display-lg cta-band__title reveal">Build with us.</h2>
         <p class="lead cta-band__sub reveal" style="--reveal-delay:.1s">
-          Whether you're joining the team or joining the customer list — we'd like to hear from you.
+          Whether you’re joining the team or joining the customer list, we’d like to hear from you.
         </p>
         <div class="reveal" style="--reveal-delay:.18s">
-          <a href="contact.html" class="btn btn--primary btn--lg">Get in Touch</a>
+          <a href="contact.html" class="btn btn--primary btn--lg">Get in touch</a>
         </div>
       </div>
     </section>
@@ -306,34 +300,33 @@
       <div class="footer__grid">
         <div class="footer__brand">
           <a href="index.html" class="nav__logo">
-            <svg class="nav__logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M4 18V6l8 8V6" stroke="#00d4aa" stroke-width="2.4" stroke-linecap="square" />
-              <path d="M16 6h4v12h-4" stroke="#3b82f6" stroke-width="2.4" stroke-linecap="square" />
-            </svg>
-            SYNTHVAULT
+            <svg class="nav__logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path class="mark-a" d="M4 18V6l8 8V6" /><path class="mark-b" d="M16 6h4v12h-4" /></svg>
+            <span>SynthVault</span>
           </a>
           <p>Real data. Zero risk. The synthetic data infrastructure layer for regulated industries.</p>
-          <p>Sheriffudeen Sulaimon <br> Founder & CEO SynthVault <br> sheriffudeen.s@synthvault.org</p>
+          <p class="footer__person">Sheriffudeen Sulaimon<br />Founder &amp; CEO SynthVault<br /><a
+              href="mailto:sheriffudeen.s@synthvault.org">sheriffudeen.s@synthvault.org</a></p>
+          <a href="index.html#prototype" class="btn btn--primary">Try the prototype</a>
           <div class="footer__social">
             <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"
-                fill="currentColor">
+                fill="currentColor" aria-hidden="true">
                 <path
                   d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.15c0 .3.21.67.8.55A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z" />
               </svg></a>
             <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter"><svg viewBox="0 0 24 24"
-                fill="currentColor">
+                fill="currentColor" aria-hidden="true">
                 <path
                   d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1.2 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.7 3.8H5.8L17.8 20z" />
               </svg></a>
             <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"
-                fill="currentColor">
+                fill="currentColor" aria-hidden="true">
                 <path
                   d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8.09h4.56V23H.22V8.09zM8.34 8.09h4.37v2.04h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.47 3.04 5.47 6.99V23h-4.55v-7.21c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.87-2.77 3.81V23H8.34V8.09z" />
               </svg></a>
           </div>
         </div>
         <div class="footer__col">
-          <h4>Platform</h4>
+          <h2>Platform</h2>
           <ul>
             <li><a href="platform.html#ingestion">Ingestion</a></li>
             <li><a href="platform.html#synthesis">Synthesis</a></li>
@@ -343,7 +336,7 @@
           </ul>
         </div>
         <div class="footer__col">
-          <h4>Company</h4>
+          <h2>Company</h2>
           <ul>
             <li><a href="about.html">About</a></li>
             <li><a href="security.html">Security</a></li>
@@ -353,7 +346,7 @@
           </ul>
         </div>
         <div class="footer__col">
-          <h4>Legal</h4>
+          <h2>Legal</h2>
           <ul>
             <li><a href="security.html">Privacy Policy</a></li>
             <li><a href="security.html">Terms</a></li>
@@ -364,8 +357,8 @@
         </div>
       </div>
       <div class="footer__bottom">
-        <span>© 2026 SynthVault. All rights reserved.</span>
-        <span class="badges"><span>SOC 2 TYPE II</span><span>HIPAA BAA</span><span>GDPR</span></span>
+        <span>&copy; <span data-year>2026</span> SynthVault. All rights reserved.</span>
+        <span class="badges"><span>SOC 2 Type II</span><span>HIPAA BAA</span><span>GDPR</span></span>
       </div>
     </div>
   </footer>

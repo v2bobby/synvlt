@@ -4,22 +4,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SynthVault — Real Data. Zero Risk. | Synthetic Data Generation Platform</title>
+  <title>SynthVault | Real Data. Zero Risk. | Synthetic Data Generation Platform</title>
   <meta name="description"
-    content="SynthVault generates production-grade, privacy-safe synthetic data for regulated industries. Statistically faithful datasets with differential privacy guarantees — zero real records exposed." />
-  <meta property="og:title" content="SynthVault — Real Data. Zero Risk." />
+    content="SynthVault generates production-grade, privacy-safe synthetic data for regulated industries. Statistically faithful datasets with differential privacy guarantees: zero real records exposed." />
+  <meta property="og:title" content="SynthVault: Real Data. Zero Risk." />
   <meta property="og:description"
     content="AI-powered synthetic data generation for banking, healthcare, and insurance. Statistically faithful. Privacy-safe. Zero real records." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://synthvault.io/" />
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27%230a0a0f%27/%3E%3Cpath d=%27M4 18V6l8 8V6%27 stroke=%27%2300d4aa%27 stroke-width=%272.4%27 stroke-linecap=%27square%27/%3E%3Cpath d=%27M16 6h4v12h-4%27 stroke=%27%233b82f6%27 stroke-width=%272.4%27 stroke-linecap=%27square%27/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#F4F4F1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0F1215" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27%2312161C%27/%3E%3Cpath d=%27M4 18V6l8 8V6%27 stroke=%27%2345CFAE%27 stroke-width=%272.4%27 stroke-linecap=%27square%27/%3E%3Cpath d=%27M16 6h4v12h-4%27 stroke=%27%23F4F4F1%27 stroke-width=%272.4%27 stroke-linecap=%27square%27/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300..700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('synthvault-theme-v1');
+        if (t === 'light' || t === 'dark') {
+          d.setAttribute('data-theme', t);
+          var c = t === 'dark' ? '#0F1215' : '#F4F4F1';
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c); });
+        }
+      } catch (e) {}
+    })();
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -61,16 +75,13 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ============ NAVIGATION ============ -->
   <header class="nav">
     <div class="nav__inner">
       <a href="index.html" class="nav__logo" aria-label="SynthVault home">
-        <svg class="nav__logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M4 18V6l8 8V6" stroke="#00d4aa" stroke-width="2.4" stroke-linecap="square" />
-          <path d="M16 6h4v12h-4" stroke="#3b82f6" stroke-width="2.4" stroke-linecap="square" />
-        </svg>
-        SYNTHVAULT
+        <svg class="nav__logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path class="mark-a" d="M4 18V6l8 8V6" /><path class="mark-b" d="M16 6h4v12h-4" /></svg>
+        <span>SynthVault</span>
       </a>
       <nav class="nav__links" aria-label="Primary">
         <a href="platform.html">Platform</a>
@@ -79,155 +90,230 @@
         <a href="security.html">Security</a>
         <a href="contact.html#docs">Docs</a>
       </nav>
-      <div class="nav__actions">
-        <a href="contact.html" class="btn btn--ghost btn--sm">Sign In</a>
-        <a href="contact.html" class="btn btn--outline btn--sm">Request Access</a>
+      <div class="nav__end">
+        <div class="nav__actions">
+          <a href="contact.html" class="nav__signin">Sign in</a>
+          <a href="#prototype" class="btn btn--primary btn--sm">Try the prototype</a>
+        </div>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" /></svg>
+        </button>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
+          <span></span><span></span>
+        </button>
       </div>
-      <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
     </div>
   </header>
 
-  <!-- Mobile menu overlay -->
-  <div class="mobile-menu">
-    <a href="platform.html">Platform <span class="idx">01</span></a>
-    <a href="solutions.html">Solutions <span class="idx">02</span></a>
-    <a href="pricing.html">Pricing <span class="idx">03</span></a>
-    <a href="security.html">Security <span class="idx">04</span></a>
-    <a href="about.html">About <span class="idx">05</span></a>
-    <a href="contact.html">Contact <span class="idx">06</span></a>
+  <div class="mobile-menu" id="site-menu">
+    <nav aria-label="Menu">
+      <a class="mobile-menu__link" style="--i:0" href="platform.html">Platform</a>
+      <a class="mobile-menu__link" style="--i:1" href="solutions.html">Solutions</a>
+      <a class="mobile-menu__link" style="--i:2" href="pricing.html">Pricing</a>
+      <a class="mobile-menu__link" style="--i:3" href="security.html">Security</a>
+      <a class="mobile-menu__link" style="--i:4" href="about.html">About</a>
+      <a class="mobile-menu__link" style="--i:5" href="contact.html">Contact</a>
+    </nav>
     <div class="mobile-menu__cta">
-      <a href="contact.html" class="btn btn--primary">Request Access</a>
-      <a href="contact.html" class="btn btn--ghost">Sign In</a>
+      <a href="#prototype" class="btn btn--primary btn--lg">Try the prototype</a>
+      <a href="contact.html" class="btn btn--outline btn--lg">Sign in</a>
     </div>
   </div>
 
-  <main>
+  <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero">
-      <div class="hero__canvas-wrap">
-        <canvas id="hero-canvas" aria-hidden="true"></canvas>
-      </div>
       <div class="container">
-        <div class="hero__content">
-          <p class="eyebrow reveal">Synthetic Data Infrastructure</p>
-          <h1 class="display-xl hero__title reveal" style="--reveal-delay:.08s">
-            Generate production-grade synthetic data without exposing a single real record.
-          </h1>
-          <p class="lead reveal" style="--reveal-delay:.16s">
-            SynthVault creates statistically faithful, privacy-safe datasets that preserve relationships,
-            distributions, and edge cases — so regulated teams can build, test, and share without compliance risk.
-          </p>
-          <div class="hero__cta reveal" style="--reveal-delay:.24s">
-            <a href="contact.html" class="btn btn--primary btn--lg">Request Platform Access</a>
-            <a href="contact.html#docs" class="btn btn--ghost btn--lg">View Technical Documentation <span
-                class="arrow">→</span></a>
-          </div>
-          <div class="hero__meta reveal" style="--reveal-delay:.32s">
-            <div class="hero__meta-item"><strong>0</strong>real records exposed</div>
-            <div class="hero__meta-item"><strong>ε-delta</strong>differential privacy</div>
-            <div class="hero__meta-item"><strong>SOC 2</strong>Type II certified</div>
-          </div>
+        <h1 class="display-xl hero__title reveal">Generate production-grade synthetic data without exposing a single real record.</h1>
+        <p class="lead reveal" style="--reveal-delay:.12s">
+          SynthVault creates statistically faithful, privacy-safe datasets that preserve relationships,
+          distributions, and edge cases, so regulated teams can build, test, and share without compliance risk.
+        </p>
+        <div class="hero__cta reveal" style="--reveal-delay:.2s">
+          <a href="#prototype" class="btn btn--primary btn--lg">Try the prototype</a>
+          <a href="contact.html#docs" class="btn btn--ghost btn--lg">View technical documentation <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg></a>
         </div>
-      </div>
-
-      <!-- Trust logos -->
-      <div class="container">
-        <div class="trust reveal" style="--reveal-delay:.4s">
-          <p class="trust__label">Trusted by data teams in regulated industries</p>
-          <div class="trust__row">
-            <span class="trust__logo"><svg viewBox="0 0 20 20" fill="none">
-                <rect x="2" y="6" width="16" height="12" stroke="currentColor" stroke-width="1.5" />
-                <path d="M2 6l8-4 8 4" stroke="currentColor" stroke-width="1.5" />
-              </svg>MERIDIAN BANK</span>
-            <span class="trust__logo"><svg viewBox="0 0 20 20" fill="none">
-                <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5" />
-                <path d="M10 5v10M5 10h10" stroke="currentColor" stroke-width="1.5" />
-              </svg>COASTAL HEALTH</span>
-            <span class="trust__logo"><svg viewBox="0 0 20 20" fill="none">
-                <path d="M10 2l8 8-8 8-8-8z" stroke="currentColor" stroke-width="1.5" />
-              </svg>APEX INSURANCE</span>
-            <span class="trust__logo"><svg viewBox="0 0 20 20" fill="none">
-                <rect x="3" y="3" width="14" height="14" stroke="currentColor" stroke-width="1.5"
-                  transform="rotate(45 10 10)" />
-              </svg>NORTHRIDGE LABS</span>
-            <span class="trust__logo"><svg viewBox="0 0 20 20" fill="none">
-                <path d="M3 17L10 3l7 14" stroke="currentColor" stroke-width="1.5" />
-                <path d="M6 12h8" stroke="currentColor" stroke-width="1.5" />
-              </svg>VANGUARD DATA</span>
-          </div>
+        <div class="hero__meta reveal" style="--reveal-delay:.28s">
+          <div class="hero__meta-item"><strong>0</strong>real records exposed</div>
+          <div class="hero__meta-item"><strong>ε-delta</strong>differential privacy</div>
+          <div class="hero__meta-item"><strong>SOC 2</strong>Type II certified</div>
         </div>
       </div>
     </section>
 
-    <!-- ============ 01 WHAT IT IS ============ -->
-    <section class="section section--alt">
+    <!-- ============ PROTOTYPE ============ -->
+    <section class="section proto-band" id="prototype" aria-labelledby="proto-title">
       <div class="container">
-        <div class="marker reveal">
-          <span class="marker__num">01</span>
-          <span class="marker__rule"></span>
-          <span class="marker__label">What It Is</span>
+        <div class="section-head">
+          <h2 class="display-lg" id="proto-title">Make a synthetic copy of an example table.</h2>
+          <p class="lead">
+            Pick a source table, set the privacy budget, and generate. The report compares every synthetic
+            column with the source, and you can download the rows as CSV.
+          </p>
         </div>
-        <div class="split">
+        <div class="proto" data-proto>
+          <div class="proto__bar">
+            <span class="tag-label">Prototype</span>
+            <span>Runs in your browser on invented example records. Nothing is uploaded or stored.</span>
+          </div>
+          <div class="proto__body">
+            <form class="proto__controls" data-proto-form>
+              <fieldset>
+                <legend>Source table</legend>
+                <div class="seg seg--stack">
+                  <label class="seg__opt"><input type="radio" name="dataset" value="bank" checked /><span>Bank customers<small>2,000 rows, 5 columns</small></span></label>
+                  <label class="seg__opt"><input type="radio" name="dataset" value="patients" /><span>Patient visits<small>2,000 rows, 4 columns</small></span></label>
+                  <label class="seg__opt"><input type="radio" name="dataset" value="claims" /><span>Insurance claims<small>2,000 rows, 4 columns</small></span></label>
+                </div>
+              </fieldset>
+              <div>
+                <div class="proto__label-row">
+                  <label class="proto__label" for="proto-eps">Privacy budget (ε)</label>
+                  <output for="proto-eps" data-eps-out>1.0</output>
+                </div>
+                <input class="range" type="range" id="proto-eps" min="0" max="100" step="1" value="50" data-eps aria-describedby="proto-eps-help" />
+                <div class="proto__scale" aria-hidden="true"><span>0.1</span><span>1</span><span>10</span></div>
+                <p class="proto__help" id="proto-eps-help">Lower ε adds more noise: stronger privacy, lower fidelity.</p>
+              </div>
+              <fieldset>
+                <legend>Rows to generate</legend>
+                <div class="seg">
+                  <label class="seg__opt"><input type="radio" name="rows" value="500" /><span>500</span></label>
+                  <label class="seg__opt"><input type="radio" name="rows" value="1000" checked /><span>1,000</span></label>
+                  <label class="seg__opt"><input type="radio" name="rows" value="5000" /><span>5,000</span></label>
+                </div>
+              </fieldset>
+              <button type="submit" class="btn btn--primary btn--lg btn--block">Generate synthetic data</button>
+              <p class="proto__note">
+                How it works: the prototype adds Laplace noise to counts of each column and its parent columns,
+                splitting ε evenly across those counts, then samples new rows from the noisy counts. No source row is copied.
+              </p>
+            </form>
+
+            <div class="proto__results">
+              <div class="proto__head">
+                <h3>Validation report</h3>
+                <p class="proto__status" role="status" data-proto-status>The first report runs when this panel is on screen.</p>
+              </div>
+              <div class="proto__metrics">
+                <div>
+                  <p class="proto__lead-label">Distribution match</p>
+                  <p class="proto__lead-value" data-m="match">&nbsp;</p>
+                </div>
+                <dl class="proto__support">
+                  <div><dt>Relationship match</dt><dd data-m="pair">&nbsp;</dd></div>
+                  <div><dt>Privacy budget ε</dt><dd data-m="eps">&nbsp;</dd></div>
+                  <div><dt>Noise scale per count</dt><dd data-m="noise">&nbsp;</dd></div>
+                  <div><dt>Generated in</dt><dd data-m="time">&nbsp;</dd></div>
+                </dl>
+              </div>
+              <div>
+                <div class="proto__legend" aria-hidden="true"><span><i class="sw-src"></i>Source</span><span><i class="sw-syn"></i>Synthetic</span></div>
+                <table class="proto-table proto-cols">
+                  <caption class="visually-hidden">Distribution match by column</caption>
+                  <thead>
+                    <tr><th scope="col">Column</th><th scope="col">Source and synthetic distribution</th><th scope="col" class="num">Match</th></tr>
+                  </thead>
+                  <tbody data-proto-cols></tbody>
+                </table>
+              </div>
+              <div class="proto__pair">
+                <div>
+                  <h4 class="proto__sub" data-rel-title>Churn rate by tenure</h4>
+                  <table class="proto-table">
+                    <thead>
+                      <tr><th scope="col">Group</th><th scope="col" class="num">Source</th><th scope="col" class="num">Synthetic</th></tr>
+                    </thead>
+                    <tbody data-rel-body></tbody>
+                  </table>
+                </div>
+                <div>
+                  <h4 class="proto__sub">First synthetic rows</h4>
+                  <div class="proto__scroll" tabindex="0" role="region" aria-label="First synthetic rows"><table class="proto-table proto-preview" data-proto-preview></table></div>
+                </div>
+              </div>
+              <div class="proto__foot">
+                <button type="button" class="btn btn--outline btn--sm" data-proto-download disabled>Download synthetic rows (CSV)</button>
+              </div>
+            </div>
+          </div>
+          <noscript><p class="proto__bar">The prototype needs JavaScript to run.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRUST ============ -->
+    <section class="trust" aria-label="Customers">
+      <div class="container">
+        <p class="trust__label">Trusted by data teams in regulated industries</p>
+        <div class="trust__row">
+          <span class="trust__logo"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="2" y="6" width="16" height="12" stroke="currentColor" />
+              <path d="M2 6l8-4 8 4" stroke="currentColor" />
+            </svg>Meridian Bank</span>
+          <span class="trust__logo"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="8" stroke="currentColor" />
+              <path d="M10 5v10M5 10h10" stroke="currentColor" />
+            </svg>Coastal Health</span>
+          <span class="trust__logo"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 2l8 8-8 8-8-8z" stroke="currentColor" />
+            </svg>Apex Insurance</span>
+          <span class="trust__logo"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="3" y="3" width="14" height="14" stroke="currentColor" transform="rotate(45 10 10)" />
+            </svg>Northridge Labs</span>
+          <span class="trust__logo"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3 17L10 3l7 14" stroke="currentColor" />
+              <path d="M6 12h8" stroke="currentColor" />
+            </svg>Vanguard Data</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHAT IT IS ============ -->
+    <section class="section">
+      <div class="container">
+        <p class="rail reveal">What it is</p>
+        <div class="split split--wide-left">
           <div>
-            <h2 class="display-lg reveal">More than anonymization. This is data replication at the structural level.
-            </h2>
+            <h2 class="display-lg reveal">More than anonymization. This is data replication at the structural level.</h2>
             <p class="lead mt-2 reveal" style="--reveal-delay:.1s">
               Traditional masking and tokenization destroy the statistical relationships that make data useful.
               SynthVault uses generative AI and differential privacy to build entirely new datasets that mirror
-              the statistical properties of your source — down to correlations, distributions, and rare edge cases —
+              the statistical properties of your source, down to correlations, distributions, and rare edge cases,
               while containing zero real records.
             </p>
             <p class="mt-2 reveal" style="--reveal-delay:.18s">
-              <a class="link-arrow" href="platform.html">How the synthesis engine works <span class="arrow">→</span></a>
+              <a class="link-arrow" href="platform.html">How the synthesis engine works <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg></a>
             </p>
           </div>
-          <div class="compare reveal" style="--reveal-delay:.15s">
-            <div class="compare__col compare__col--bad">
-              <div class="compare__head">
-                <span class="compare__badge compare__badge--x">✕</span>
-                Anonymization
-              </div>
-              <ul class="compare__list">
-                <li><span class="li-mark">—</span>Correlations destroyed by masking</li>
-                <li><span class="li-mark">—</span>Edge cases and rare classes lost</li>
-                <li><span class="li-mark">—</span>Re-identification risk remains</li>
-                <li><span class="li-mark">—</span>Models trained on it underperform</li>
-              </ul>
-            </div>
-            <div class="compare__col compare__col--good">
-              <div class="compare__head">
-                <span class="compare__badge compare__badge--check">✓</span>
-                SynthVault
-              </div>
-              <ul class="compare__list">
-                <li><span class="li-mark">+</span>Full statistical fidelity preserved</li>
-                <li><span class="li-mark">+</span>Rare events reproduced faithfully</li>
-                <li><span class="li-mark">+</span>Zero real records — nothing to leak</li>
-                <li><span class="li-mark">+</span>Provable DP privacy guarantees</li>
-              </ul>
-            </div>
+          <div class="reveal" style="--reveal-delay:.15s">
+            <table class="compare-table">
+              <caption class="visually-hidden">Anonymization compared with SynthVault</caption>
+              <thead>
+                <tr><th scope="col">Anonymization</th><th scope="col">SynthVault</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Correlations destroyed by masking</td><td>Full statistical fidelity preserved</td></tr>
+                <tr><td>Edge cases and rare classes lost</td><td>Rare events reproduced faithfully</td></tr>
+                <tr><td>Re-identification risk remains</td><td>Zero real records: nothing to leak</td></tr>
+                <tr><td>Models trained on it underperform</td><td>Provable DP privacy guarantees</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ 02 THE PLATFORM ============ -->
+    <!-- ============ THE PLATFORM ============ -->
     <section class="section">
       <div class="container">
-        <div class="marker reveal">
-          <span class="marker__num">02</span>
-          <span class="marker__rule"></span>
-          <span class="marker__label">The Platform</span>
-        </div>
+        <p class="rail reveal">The platform</p>
         <div class="section-head">
           <h2 class="display-lg reveal">The full synthetic data stack in one platform.</h2>
         </div>
         <div class="grid grid--4">
-          <div class="card card--topline reveal">
-            <span class="card__num">01</span>
-            <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <div class="card reveal">
+            <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                 <path d="M12 3v12m0 0l-4-4m4 4l4-4" />
                 <path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
               </svg></div>
@@ -235,9 +321,8 @@
             <p class="card__body">Connect to warehouses (Snowflake, BigQuery, Postgres), streaming pipelines (Kafka,
               Kinesis), or flat files. Schema detection and relationship mapping are automatic.</p>
           </div>
-          <div class="card card--topline reveal" style="--reveal-delay:.1s">
-            <span class="card__num">02</span>
-            <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <div class="card reveal" style="--reveal-delay:.08s">
+            <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                 <circle cx="12" cy="12" r="3" />
                 <path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10l2 2M19 5l-2 2M7 17l-2 2" />
               </svg></div>
@@ -245,9 +330,8 @@
             <p class="card__body">Choose from GANs, VAEs, or diffusion-based models. Auto-selects the optimal
               architecture based on data type and cardinality.</p>
           </div>
-          <div class="card card--topline reveal" style="--reveal-delay:.2s">
-            <span class="card__num">03</span>
-            <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <div class="card reveal" style="--reveal-delay:.16s">
+            <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                 <path d="M9 12l2 2 4-5" />
                 <circle cx="12" cy="12" r="9" />
               </svg></div>
@@ -255,9 +339,8 @@
             <p class="card__body">Statistical fidelity reports, privacy leakage tests (membership inference, attribute
               disclosure), and drift detection against source distributions.</p>
           </div>
-          <div class="card card--topline reveal" style="--reveal-delay:.3s">
-            <span class="card__num">04</span>
-            <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <div class="card reveal" style="--reveal-delay:.24s">
+            <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                 <path d="M12 15V3m0 12l-4-4m4 4l4-4" />
                 <path d="M8 21h8" />
                 <path d="M4 17h16" />
@@ -268,80 +351,71 @@
           </div>
         </div>
         <p class="mt-3 reveal">
-          <a class="link-arrow" href="platform.html">Explore the platform in depth <span class="arrow">→</span></a>
+          <a class="link-arrow" href="platform.html">Explore the platform in depth <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg></a>
         </p>
       </div>
     </section>
 
-    <!-- ============ 03 WORKFLOW ============ -->
-    <section class="section section--alt section--bordered">
+    <!-- ============ WORKFLOW ============ -->
+    <section class="section">
       <div class="container">
-        <div class="marker reveal">
-          <span class="marker__num">03</span>
-          <span class="marker__rule"></span>
-          <span class="marker__label">Workflow</span>
-        </div>
+        <p class="rail reveal">Workflow</p>
         <div class="section-head">
           <h2 class="display-lg reveal">Connect. Synthesize. Validate. Deploy.</h2>
         </div>
-        <div class="steps">
-          <div class="step reveal">
+        <ol class="steps">
+          <li class="step reveal">
             <div class="step__dot">01</div>
             <h3 class="step__title">Connect</h3>
             <p class="step__body">Point to your source database or upload schema. No data leaves your VPC.</p>
-          </div>
-          <div class="step reveal" style="--reveal-delay:.1s">
+          </li>
+          <li class="step reveal" style="--reveal-delay:.08s">
             <div class="step__dot">02</div>
             <h3 class="step__title">Configure</h3>
             <p class="step__body">Select tables, set privacy budget (epsilon), choose synthesis model.</p>
-          </div>
-          <div class="step reveal" style="--reveal-delay:.2s">
+          </li>
+          <li class="step reveal" style="--reveal-delay:.16s">
             <div class="step__dot">03</div>
             <h3 class="step__title">Generate</h3>
             <p class="step__body">AI builds the synthetic dataset. Full lineage and reproducibility logs.</p>
-          </div>
-          <div class="step reveal" style="--reveal-delay:.3s">
+          </li>
+          <li class="step reveal" style="--reveal-delay:.24s">
             <div class="step__dot">04</div>
-            <h3 class="step__title">Validate &amp; Share</h3>
-            <p class="step__body">Run privacy and fidelity reports. Share with vendors, teams, or training pipelines.
-            </p>
-          </div>
-        </div>
-        <p class="mt-3 center reveal">
-          <a href="platform.html" class="btn btn--dark">See the Full Workflow <span class="arrow">→</span></a>
+            <h3 class="step__title">Validate &amp; share</h3>
+            <p class="step__body">Run privacy and fidelity reports. Share with vendors, teams, or training pipelines.</p>
+          </li>
+        </ol>
+        <p class="mt-3 reveal">
+          <a href="platform.html" class="btn btn--dark">See the full workflow <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg></a>
         </p>
       </div>
     </section>
 
-    <!-- ============ 04 WHO IT SERVES ============ -->
+    <!-- ============ WHO IT SERVES ============ -->
     <section class="section">
       <div class="container">
-        <div class="marker reveal">
-          <span class="marker__num">04</span>
-          <span class="marker__rule"></span>
-          <span class="marker__label">Who It Serves</span>
-        </div>
+        <p class="rail reveal">Who it serves</p>
         <div class="section-head">
           <h2 class="display-lg reveal">Built for teams who ship models and protect data.</h2>
         </div>
         <div class="grid grid--2">
-          <div class="card card--leftline reveal">
-            <h3 class="card__title">ML Engineers</h3>
+          <div class="card reveal">
+            <h3 class="card__title">ML engineers</h3>
             <p class="card__body">Train and test models on synthetic data that preserves class imbalance and feature
               correlations. No more data access requests.</p>
           </div>
-          <div class="card card--leftline reveal" style="--reveal-delay:.1s">
-            <h3 class="card__title">Data Engineers</h3>
+          <div class="card reveal" style="--reveal-delay:.08s">
+            <h3 class="card__title">Data engineers</h3>
             <p class="card__body">Populate staging and dev environments with realistic data. Stop using production
               dumps.</p>
           </div>
-          <div class="card card--leftline reveal" style="--reveal-delay:.15s">
-            <h3 class="card__title">Compliance Officers</h3>
+          <div class="card reveal" style="--reveal-delay:.12s">
+            <h3 class="card__title">Compliance officers</h3>
             <p class="card__body">Meet GDPR, HIPAA, and CCPA requirements for data minimization. Full audit trails and
               DP guarantees.</p>
           </div>
-          <div class="card card--leftline reveal" style="--reveal-delay:.2s">
-            <h3 class="card__title">AI Product Teams</h3>
+          <div class="card reveal" style="--reveal-delay:.16s">
+            <h3 class="card__title">AI product teams</h3>
             <p class="card__body">Share datasets with external vendors, annotation teams, and research partners without
               legal review cycles.</p>
           </div>
@@ -349,38 +423,32 @@
       </div>
     </section>
 
-    <!-- ============ 05 CORE SYSTEM ============ -->
-    <section class="section section--alt section--bordered">
+    <!-- ============ CORE SYSTEM ============ -->
+    <section class="section">
       <div class="container">
-        <div class="marker reveal">
-          <span class="marker__num">05</span>
-          <span class="marker__rule"></span>
-          <span class="marker__label">Core System</span>
-        </div>
+        <p class="rail reveal">Core system</p>
         <div class="split split--wide-left">
           <div>
-            <h2 class="display-lg reveal">The moat is not one model. It is the fidelity and privacy engine around it.
-            </h2>
+            <h2 class="display-lg reveal">The moat is not one model. It is the fidelity and privacy engine around it.</h2>
             <p class="lead mt-2 reveal" style="--reveal-delay:.1s">
-              Generative models are commodities. SynthVault's advantage is the system that measures,
-              constrains, and proves what those models produce — across three tightly integrated layers.
+              Generative models are commodities. SynthVault’s advantage is the system that measures,
+              constrains, and proves what those models produce, across three tightly integrated layers.
             </p>
             <div class="stats-row mt-3 reveal" style="--reveal-delay:.18s">
               <div class="stat">
-                <div class="stat__value"><span data-count="99.7" data-decimals="1">0</span><span class="suffix">%</span>
-                </div>
+                <div class="stat__value">99.7<span class="suffix">%</span></div>
                 <div class="stat__label">Avg. distribution match</div>
               </div>
               <div class="stat">
-                <div class="stat__value"><span data-count="50">0</span><span class="suffix">+</span></div>
+                <div class="stat__value">50<span class="suffix">+</span></div>
                 <div class="stat__label">Regulated organizations</div>
               </div>
               <div class="stat">
-                <div class="stat__value"><span data-count="0">0</span></div>
+                <div class="stat__value">0</div>
                 <div class="stat__label">Privacy incidents</div>
               </div>
               <div class="stat">
-                <div class="stat__value"><span data-count="10">0</span><span class="suffix">B+</span></div>
+                <div class="stat__value">10<span class="suffix">B+</span></div>
                 <div class="stat__label">Synthetic rows generated</div>
               </div>
             </div>
@@ -418,45 +486,42 @@
     <!-- ============ TESTIMONIALS ============ -->
     <section class="section">
       <div class="container">
-        <div class="section-head center maxw-720" style="margin-left:auto;margin-right:auto;">
-          <p class="eyebrow reveal">Field Reports</p>
+        <p class="rail reveal">Field reports</p>
+        <div class="section-head">
           <h2 class="display-lg reveal">What teams say</h2>
         </div>
-        <div class="grid grid--3" style="background:transparent;border:none;gap:1.25rem;">
-          <div class="quote-card reveal">
-            <span class="quote-card__mark">"</span>
-            <p class="quote-card__text">We cut our vendor onboarding time from 6 weeks to 3 days. SynthVault gave us
-              synthetic patient records that our ML team couldn't distinguish from real data.</p>
-            <p class="quote-card__author"><strong>Dr. Elena Voss</strong>Chief Data Officer, Coastal Health System</p>
-          </div>
-          <div class="quote-card reveal" style="--reveal-delay:.1s">
-            <span class="quote-card__mark">"</span>
-            <p class="quote-card__text">Our compliance team finally stopped blocking every data science project. The
-              differential privacy reports are bulletproof.</p>
-            <p class="quote-card__author"><strong>Marcus Chen</strong>VP Data Engineering, Meridian Bank</p>
-          </div>
-          <div class="quote-card reveal" style="--reveal-delay:.2s">
-            <span class="quote-card__mark">"</span>
-            <p class="quote-card__text">We use SynthVault to generate 10M synthetic insurance claims for stress testing.
-              The distributions match our production data within 0.3%.</p>
-            <p class="quote-card__author"><strong>Sarah Kim</strong>Lead Data Scientist, Apex Insurance</p>
-          </div>
+        <div class="quotes">
+          <figure class="quote reveal">
+            <blockquote class="quote__text">We cut our vendor onboarding time from 6 weeks to 3 days. SynthVault gave us
+              synthetic patient records that our ML team couldn’t distinguish from real data.</blockquote>
+            <figcaption class="quote__author"><strong>Dr. Elena Voss</strong>Chief Data Officer, Coastal Health System</figcaption>
+          </figure>
+          <figure class="quote reveal">
+            <blockquote class="quote__text">Our compliance team finally stopped blocking every data science project. The
+              differential privacy reports are bulletproof.</blockquote>
+            <figcaption class="quote__author"><strong>Marcus Chen</strong>VP Data Engineering, Meridian Bank</figcaption>
+          </figure>
+          <figure class="quote reveal">
+            <blockquote class="quote__text">We use SynthVault to generate 10M synthetic insurance claims for stress testing.
+              The distributions match our production data within 0.3%.</blockquote>
+            <figcaption class="quote__author"><strong>Sarah Kim</strong>Lead Data Scientist, Apex Insurance</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
     <!-- ============ PRICING TEASER ============ -->
-    <section class="section section--alt section--bordered">
+    <section class="section">
       <div class="container">
-        <div class="section-head center maxw-720" style="margin-left:auto;margin-right:auto;">
-          <p class="eyebrow reveal">Pricing</p>
+        <p class="rail reveal">Pricing</p>
+        <div class="section-head">
           <h2 class="display-lg reveal">Predictable pricing. No per-record surprises.</h2>
           <div class="mt-2 reveal" style="--reveal-delay:.1s">
             <div class="toggle-wrap">
               <span>Monthly</span>
-              <button class="toggle" data-billing-toggle role="switch" aria-checked="false"
-                aria-label="Toggle annual billing"></button>
-              <span>Annual <span class="save-tag">SAVE 20%</span></span>
+              <button class="toggle" type="button" data-billing-toggle role="switch" aria-checked="false"
+                aria-label="Annual billing"></button>
+              <span>Annual <span class="save-tag">Save 20%</span></span>
             </div>
           </div>
         </div>
@@ -467,47 +532,45 @@
               <span class="price-card__amount" data-price-monthly="$499" data-price-annual="$399">$499</span>
               <span class="price-card__per">/mo</span>
             </div>
-            <p class="text-dim" style="font-size:.8rem;margin-bottom:1rem;" data-billing-note>per month, billed monthly
-            </p>
+            <p class="price-card__note" data-billing-note>per month, billed monthly</p>
             <p class="price-card__desc">For solo ML engineers and data scientists building proofs-of-concept.</p>
             <ul class="price-card__list">
-              <li><span class="check">✓</span>1M synthetic rows / month</li>
-              <li><span class="check">✓</span>3 data sources</li>
-              <li><span class="check">✓</span>CTGAN + TVAE models</li>
+              <li>1M synthetic rows / month</li>
+              <li>3 data sources</li>
+              <li>CTGAN + TVAE models</li>
             </ul>
-            <a href="pricing.html" class="btn btn--dark btn--block">View Full Pricing</a>
+            <a href="pricing.html" class="btn btn--dark btn--block">View full pricing</a>
           </div>
-          <div class="price-card price-card--featured reveal" style="--reveal-delay:.1s">
-            <span class="price-card__flag">Most Popular</span>
+          <div class="price-card price-card--featured reveal" style="--reveal-delay:.08s">
+            <span class="price-card__flag">Most popular</span>
             <p class="price-card__name">Team</p>
             <div class="price-card__price">
               <span class="price-card__amount" data-price-monthly="$1,999" data-price-annual="$1,599">$1,999</span>
               <span class="price-card__per">/mo</span>
             </div>
-            <p class="text-dim" style="font-size:.8rem;margin-bottom:1rem;" data-billing-note>per month, billed monthly
-            </p>
+            <p class="price-card__note" data-billing-note>per month, billed monthly</p>
             <p class="price-card__desc">For data teams shipping models to production.</p>
             <ul class="price-card__list">
-              <li><span class="check">✓</span>10M synthetic rows / month</li>
-              <li><span class="check">✓</span>Unlimited data sources</li>
-              <li><span class="check">✓</span>All models + diffusion</li>
+              <li>10M synthetic rows / month</li>
+              <li>Unlimited data sources</li>
+              <li>All models + diffusion</li>
             </ul>
-            <a href="pricing.html" class="btn btn--primary btn--block">View Full Pricing</a>
+            <a href="pricing.html" class="btn btn--primary btn--block">View full pricing</a>
           </div>
-          <div class="price-card reveal" style="--reveal-delay:.2s">
+          <div class="price-card reveal" style="--reveal-delay:.16s">
             <p class="price-card__name">Enterprise</p>
             <div class="price-card__price">
               <span class="price-card__amount">Custom</span>
             </div>
-            <p class="text-dim" style="font-size:.8rem;margin-bottom:1rem;">&nbsp;</p>
+            <p class="price-card__note">&nbsp;</p>
             <p class="price-card__desc">For organizations with on-premise requirements, custom models, and dedicated
               support.</p>
             <ul class="price-card__list">
-              <li><span class="check">✓</span>Unlimited synthetic rows</li>
-              <li><span class="check">✓</span>Cloud + on-prem deployment</li>
-              <li><span class="check">✓</span>Dedicated support + SLA</li>
+              <li>Unlimited synthetic rows</li>
+              <li>Cloud + on-prem deployment</li>
+              <li>Dedicated support + SLA</li>
             </ul>
-            <a href="pricing.html" class="btn btn--dark btn--block">View Full Pricing</a>
+            <a href="pricing.html" class="btn btn--dark btn--block">View full pricing</a>
           </div>
         </div>
       </div>
@@ -520,10 +583,9 @@
         <p class="lead cta-band__sub reveal" style="--reveal-delay:.1s">
           Your first synthetic dataset is free. Connect your warehouse and see the fidelity report in minutes.
         </p>
-        <form class="email-capture reveal" style="--reveal-delay:.18s" data-capture novalidate>
-          <input type="email" placeholder="you@company.com" aria-label="Work email" required />
-          <button type="submit" class="btn btn--primary btn--lg">Get Early Access</button>
-        </form>
+        <div class="reveal" style="--reveal-delay:.18s">
+          <a href="#prototype" class="btn btn--primary btn--lg">Try the prototype</a>
+        </div>
       </div>
     </section>
   </main>
@@ -534,35 +596,33 @@
       <div class="footer__grid">
         <div class="footer__brand">
           <a href="index.html" class="nav__logo">
-            <svg class="nav__logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M4 18V6l8 8V6" stroke="#00d4aa" stroke-width="2.4" stroke-linecap="square" />
-              <path d="M16 6h4v12h-4" stroke="#3b82f6" stroke-width="2.4" stroke-linecap="square" />
-            </svg>
-            SYNTHVAULT
+            <svg class="nav__logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path class="mark-a" d="M4 18V6l8 8V6" /><path class="mark-b" d="M16 6h4v12h-4" /></svg>
+            <span>SynthVault</span>
           </a>
           <p>Real data. Zero risk. The synthetic data infrastructure layer for regulated industries.</p>
-          <p>Sheriffudeen Sulaimon <br> Founder & CEO SynthVault <br> sheriffudeen.s@synthvault.org</p>
-
+          <p class="footer__person">Sheriffudeen Sulaimon<br />Founder &amp; CEO SynthVault<br /><a
+              href="mailto:sheriffudeen.s@synthvault.org">sheriffudeen.s@synthvault.org</a></p>
+          <a href="#prototype" class="btn btn--primary">Try the prototype</a>
           <div class="footer__social">
             <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"
-                fill="currentColor">
+                fill="currentColor" aria-hidden="true">
                 <path
                   d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.15c0 .3.21.67.8.55A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z" />
               </svg></a>
             <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter"><svg viewBox="0 0 24 24"
-                fill="currentColor">
+                fill="currentColor" aria-hidden="true">
                 <path
                   d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1.2 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.7 3.8H5.8L17.8 20z" />
               </svg></a>
             <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"
-                fill="currentColor">
+                fill="currentColor" aria-hidden="true">
                 <path
                   d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8.09h4.56V23H.22V8.09zM8.34 8.09h4.37v2.04h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.47 3.04 5.47 6.99V23h-4.55v-7.21c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.87-2.77 3.81V23H8.34V8.09z" />
               </svg></a>
           </div>
         </div>
         <div class="footer__col">
-          <h4>Platform</h4>
+          <h2>Platform</h2>
           <ul>
             <li><a href="platform.html#ingestion">Ingestion</a></li>
             <li><a href="platform.html#synthesis">Synthesis</a></li>
@@ -572,7 +632,7 @@
           </ul>
         </div>
         <div class="footer__col">
-          <h4>Company</h4>
+          <h2>Company</h2>
           <ul>
             <li><a href="about.html">About</a></li>
             <li><a href="security.html">Security</a></li>
@@ -582,7 +642,7 @@
           </ul>
         </div>
         <div class="footer__col">
-          <h4>Legal</h4>
+          <h2>Legal</h2>
           <ul>
             <li><a href="security.html">Privacy Policy</a></li>
             <li><a href="security.html">Terms</a></li>
@@ -593,13 +653,14 @@
         </div>
       </div>
       <div class="footer__bottom">
-        <span>© 2026 SynthVault. All rights reserved.</span>
-        <span class="badges"><span>SOC 2 TYPE II</span><span>HIPAA BAA</span><span>GDPR</span></span>
+        <span>&copy; <span data-year>2026</span> SynthVault. All rights reserved.</span>
+        <span class="badges"><span>SOC 2 Type II</span><span>HIPAA BAA</span><span>GDPR</span></span>
       </div>
     </div>
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/prototype.js"></script>
 </body>
 
 </html>

@@ -1,332 +1,268 @@
-/* ============================================================
-   SynthVault — Global interactions
-   ============================================================ */
+/* SynthVault: shared interactions. Every block checks its elements exist. */
 (function () {
   'use strict';
 
-  /* ---------- Sticky nav scroll state ---------- */
-  const nav = document.querySelector('.nav');
-  const onScroll = () => {
-    if (!nav) return;
-    nav.classList.toggle('is-scrolled', window.scrollY > 24);
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  var EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)';
+  var SPRING = 'cubic-bezier(0.34, 1.4, 0.64, 1)';
+  var THEME_KEY = 'synthvault-theme-v1';
+  var THEME_COLORS = { light: '#F4F4F1', dark: '#0F1215' };
+  var root = document.documentElement;
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 
-  /* ---------- Mobile hamburger menu ---------- */
-  const toggle = document.querySelector('.nav__toggle');
-  const mobileMenu = document.querySelector('.mobile-menu');
-  if (toggle && mobileMenu) {
-    toggle.addEventListener('click', () => {
-      const open = mobileMenu.classList.toggle('is-open');
-      toggle.classList.toggle('is-open', open);
+  /* ---------- Theme ---------- */
+  function savedTheme() {
+    try {
+      var t = localStorage.getItem(THEME_KEY);
+      return t === 'light' || t === 'dark' ? t : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  function currentTheme() {
+    return savedTheme() || (systemDark.matches ? 'dark' : 'light');
+  }
+  function paintTheme(theme, persist) {
+    if (persist) {
+      root.setAttribute('data-theme', theme);
+      try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* storage blocked: the choice lasts this page only */ }
+      document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+        m.setAttribute('content', THEME_COLORS[theme]);
+      });
+    }
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    });
+  }
+  paintTheme(currentTheme(), false);
+  systemDark.addEventListener('change', function () {
+    if (!savedTheme()) paintTheme(currentTheme(), false);
+  });
+
+  document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = currentTheme() === 'dark' ? 'light' : 'dark';
+      if (!document.startViewTransition || reducedMotion.matches) {
+        paintTheme(next, true);
+        return;
+      }
+      var rect = btn.getBoundingClientRect();
+      var x = rect.left + rect.width / 2;
+      var y = rect.top + rect.height / 2;
+      var radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      var transition = document.startViewTransition(function () { paintTheme(next, true); });
+      transition.ready.then(function () {
+        root.animate(
+          { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'] },
+          { duration: 750, easing: EASE_OUT, pseudoElement: '::view-transition-new(root)' }
+        );
+      }).catch(function () { /* transition skipped: theme is already applied */ });
+    });
+  });
+
+  /* ---------- Nav border once the page scrolls ---------- */
+  var nav = document.querySelector('.nav');
+  if (nav) {
+    var onScroll = function () { nav.classList.toggle('is-scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ---------- Phone menu sheet ---------- */
+  var toggle = document.querySelector('.nav__toggle');
+  var sheet = document.getElementById('site-menu');
+  if (toggle && sheet) {
+    var behind = Array.prototype.filter.call(document.body.children, function (el) {
+      return el !== sheet && !el.classList.contains('nav') && el.tagName !== 'SCRIPT';
+    });
+    var setOpen = function (open, returnFocus) {
+      sheet.classList.toggle('is-open', open);
+      if (nav) nav.classList.toggle('is-menu-open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      document.body.style.overflow = open ? 'hidden' : '';
-      // stagger link entrance
-      mobileMenu.querySelectorAll('a').forEach((a, i) => {
-        a.style.transitionDelay = open ? `${0.05 + i * 0.05}s` : '0s';
-      });
-    });
-    mobileMenu.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => {
-        mobileMenu.classList.remove('is-open');
-        toggle.classList.remove('is-open');
-        document.body.style.overflow = '';
-      });
-    });
-  }
-
-  /* ---------- Scroll reveal (staggered fade-in-up) ---------- */
-  const revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && revealEls.length) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-    );
-    revealEls.forEach((el) => io.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
-  }
-
-  /* ---------- Count-up numbers ---------- */
-  const counters = document.querySelectorAll('[data-count]');
-  const animateCount = (el) => {
-    const target = parseFloat(el.dataset.count);
-    const decimals = parseInt(el.dataset.decimals || '0', 10);
-    const duration = 1600;
-    const start = performance.now();
-    const tick = (now) => {
-      const p = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = (target * eased).toFixed(decimals);
-      if (p < 1) requestAnimationFrame(tick);
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+      root.style.overflow = open ? 'hidden' : '';
+      behind.forEach(function (el) { el.inert = open; });
+      if (open) {
+        var first = sheet.querySelector('a');
+        if (first) first.focus({ preventScroll: true });
+      } else if (returnFocus) {
+        toggle.focus();
+      }
     };
-    requestAnimationFrame(tick);
-  };
-  if ('IntersectionObserver' in window && counters.length) {
-    const cio = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            animateCount(entry.target);
-            cio.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.4 }
-    );
-    counters.forEach((el) => cio.observe(el));
+    toggle.addEventListener('click', function () {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true', true);
+    });
+    sheet.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setOpen(false, false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') setOpen(false, true);
+    });
+    window.matchMedia('(min-width: 961px)').addEventListener('change', function (mq) {
+      if (mq.matches && toggle.getAttribute('aria-expanded') === 'true') setOpen(false, false);
+    });
   }
 
-  /* ---------- Dashboard bars ---------- */
-  const dashFills = document.querySelectorAll('.dash__fill[data-fill]');
-  if ('IntersectionObserver' in window && dashFills.length) {
-    const dio = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.style.width = entry.target.dataset.fill + '%';
-            dio.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.4 }
-    );
-    dashFills.forEach((el) => dio.observe(el));
+  /* ---------- Reveal on scroll, once per element ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && revealEls.length && !reducedMotion.matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  /* ---------- Illustrative report bars ---------- */
+  var fills = document.querySelectorAll('.dash__fill');
+  if ('IntersectionObserver' in window && fills.length) {
+    var fio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-filled');
+        fio.unobserve(entry.target);
+      });
+    }, { threshold: 0.4 });
+    fills.forEach(function (el) { fio.observe(el); });
+  } else {
+    fills.forEach(function (el) { el.classList.add('is-filled'); });
   }
 
   /* ---------- FAQ accordion ---------- */
-  document.querySelectorAll('.faq__item').forEach((item) => {
-    const q = item.querySelector('.faq__q');
-    const a = item.querySelector('.faq__a');
+  document.querySelectorAll('.faq__item').forEach(function (item, i) {
+    var q = item.querySelector('.faq__q');
+    var a = item.querySelector('.faq__a');
     if (!q || !a) return;
-    q.addEventListener('click', () => {
-      const isOpen = item.classList.contains('is-open');
-      // close siblings within same faq group
-      const group = item.closest('.faq');
+    if (!a.id) a.id = 'faq-answer-' + (i + 1);
+    q.setAttribute('aria-controls', a.id);
+    var close = function (it) {
+      it.classList.remove('is-open');
+      it.querySelector('.faq__a').style.maxHeight = '0px';
+      it.querySelector('.faq__q').setAttribute('aria-expanded', 'false');
+    };
+    q.addEventListener('click', function () {
+      var isOpen = item.classList.contains('is-open');
+      var group = item.closest('.faq');
       if (group) {
-        group.querySelectorAll('.faq__item.is-open').forEach((other) => {
-          if (other !== item) {
-            other.classList.remove('is-open');
-            other.querySelector('.faq__a').style.maxHeight = '0px';
-            other.querySelector('.faq__q').setAttribute('aria-expanded', 'false');
-          }
+        group.querySelectorAll('.faq__item.is-open').forEach(function (other) {
+          if (other !== item) close(other);
         });
       }
-      item.classList.toggle('is-open', !isOpen);
-      q.setAttribute('aria-expanded', String(!isOpen));
-      a.style.maxHeight = !isOpen ? a.scrollHeight + 'px' : '0px';
+      if (isOpen) {
+        close(item);
+      } else {
+        item.classList.add('is-open');
+        q.setAttribute('aria-expanded', 'true');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
     });
   });
 
-  /* ---------- Pricing toggle (monthly / annual) ---------- */
-  const billingToggle = document.querySelector('[data-billing-toggle]');
+  /* ---------- Number changes rise with a spring ---------- */
+  function riseNumber(el) {
+    if (reducedMotion.matches || !el.animate) return;
+    el.animate([{ transform: 'translateY(0.3em)' }, { transform: 'none' }], { duration: 600, easing: SPRING });
+    el.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 400, easing: EASE_OUT });
+  }
+  window.SynthVault = { riseNumber: riseNumber, EASE_OUT: EASE_OUT, SPRING: SPRING };
+
+  /* ---------- Billing toggle ---------- */
+  var billingToggle = document.querySelector('[data-billing-toggle]');
   if (billingToggle) {
-    let annual = false;
-    const update = () => {
+    var annual = false;
+    var updateBilling = function (animate) {
       billingToggle.setAttribute('aria-checked', String(annual));
-      document.querySelectorAll('[data-price-monthly]').forEach((el) => {
-        const m = el.dataset.priceMonthly;
-        const y = el.dataset.priceAnnual;
-        el.textContent = annual ? y : m;
+      document.querySelectorAll('[data-price-monthly]').forEach(function (el) {
+        el.textContent = annual ? el.dataset.priceAnnual : el.dataset.priceMonthly;
+        if (animate) riseNumber(el);
       });
-      document.querySelectorAll('[data-billing-note]').forEach((el) => {
+      document.querySelectorAll('[data-billing-note]').forEach(function (el) {
         el.textContent = annual ? 'per month, billed annually' : 'per month, billed monthly';
       });
     };
-    billingToggle.addEventListener('click', () => {
+    billingToggle.addEventListener('click', function () {
       annual = !annual;
-      update();
+      updateBilling(true);
     });
-    update();
+    updateBilling(false);
   }
 
-  /* ---------- Email capture forms ---------- */
-  document.querySelectorAll('form[data-capture]').forEach((form) => {
-    form.addEventListener('submit', (e) => {
+  /* ---------- Forms ---------- */
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  document.querySelectorAll('form[data-capture]').forEach(function (form) {
+    var input = form.querySelector('input[type="email"]');
+    if (!input) return;
+    var error = form.querySelector('.form__error');
+    form.addEventListener('submit', function (e) {
       e.preventDefault();
-      const input = form.querySelector('input[type="email"]');
-      const email = input ? input.value.trim() : '';
-      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      if (!valid) {
-        input.style.borderColor = 'var(--danger)';
+      var email = input.value.trim();
+      if (!EMAIL.test(email)) {
+        form.classList.add('has-error');
+        input.setAttribute('aria-invalid', 'true');
+        if (error) error.textContent = email ? 'Enter a full email address, like name@company.com.' : 'Enter your work email.';
         input.focus();
         return;
       }
-      console.log('[SynthVault] Access request:', email);
-      form.innerHTML =
-        '<div class="form__success is-visible">Request received. We will send your access invite to <strong>' +
-        email.replace(/</g, '&lt;') +
-        '</strong> within 24 hours.</div>';
+      var done = document.createElement('div');
+      done.className = 'form__success is-visible';
+      done.setAttribute('role', 'status');
+      done.textContent = (form.dataset.success || 'Request received. We will reply to {email}.').replace('{email}', email);
+      form.replaceWith(done);
+    });
+    input.addEventListener('input', function () {
+      form.classList.remove('has-error');
+      input.removeAttribute('aria-invalid');
     });
   });
 
-  /* ---------- Contact / whitepaper forms ---------- */
-  document.querySelectorAll('form[data-validate]').forEach((form) => {
-    form.addEventListener('submit', (e) => {
+  document.querySelectorAll('form[data-validate]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
       e.preventDefault();
-      let ok = true;
-      form.querySelectorAll('[required]').forEach((field) => {
-        const wrap = field.closest('.form__field');
-        let fieldOk = field.value.trim() !== '';
-        if (fieldOk && field.type === 'email') {
-          fieldOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value.trim());
-        }
-        if (wrap) wrap.classList.toggle('has-error', !fieldOk);
-        if (!fieldOk) ok = false;
+      var firstBad = null;
+      form.querySelectorAll('[required]').forEach(function (field) {
+        var wrap = field.closest('.form__field');
+        var value = field.value.trim();
+        var ok = value !== '' && (field.type !== 'email' || EMAIL.test(value));
+        if (wrap) wrap.classList.toggle('has-error', !ok);
+        if (ok) field.removeAttribute('aria-invalid');
+        else field.setAttribute('aria-invalid', 'true');
+        if (!ok && !firstBad) firstBad = field;
       });
-      if (!ok) return;
-      const data = Object.fromEntries(new FormData(form).entries());
-      console.log('[SynthVault] Form submitted:', data);
-      const success = form.querySelector('.form__success');
-      if (success) {
-        form.querySelectorAll('.form__field, .form__radio-group, button[type="submit"], .form__row').forEach((el) => {
-          el.style.display = 'none';
-        });
-        success.classList.add('is-visible');
-        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } else {
-        form.reset();
+      if (firstBad) {
+        firstBad.focus();
+        return;
       }
-    });
-    form.querySelectorAll('[required]').forEach((field) => {
-      field.addEventListener('input', () => {
-        const wrap = field.closest('.form__field');
-        if (wrap) wrap.classList.remove('has-error');
+      var success = form.querySelector('.form__success');
+      if (!success) {
+        form.reset();
+        return;
+      }
+      form.querySelectorAll('.form__field, .form__row, button[type="submit"]').forEach(function (el) {
+        el.hidden = true;
       });
+      success.classList.add('is-visible');
+      success.setAttribute('tabindex', '-1');
+      success.focus();
+    });
+    form.querySelectorAll('[required]').forEach(function (field) {
+      var clear = function () {
+        var wrap = field.closest('.form__field');
+        if (wrap) wrap.classList.remove('has-error');
+        field.removeAttribute('aria-invalid');
+      };
+      field.addEventListener('input', clear);
+      field.addEventListener('change', clear);
     });
   });
 
-  /* ---------- Hero canvas: data-flow particle field ---------- */
-  const canvas = document.getElementById('hero-canvas');
-  if (canvas) {
-    const ctx = canvas.getContext('2d');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let w, h, particles, raf;
-    const COUNT = 90;
-
-    function resize() {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      w = canvas.width = Math.floor(rect.width * devicePixelRatio);
-      h = canvas.height = Math.floor(rect.height * devicePixelRatio);
-      canvas.style.width = rect.width + 'px';
-      canvas.style.height = rect.height + 'px';
-    }
-
-    function init() {
-      particles = Array.from({ length: COUNT }, (_, i) => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.22 * devicePixelRatio,
-        vy: (Math.random() - 0.5) * 0.22 * devicePixelRatio,
-        r: (Math.random() * 1.6 + 0.6) * devicePixelRatio,
-        hue: Math.random() > 0.82 ? 'blue' : 'teal',
-        phase: Math.random() * Math.PI * 2,
-        row: i % 9, // latent grid row for the "dataset" reconstitution
-        col: Math.floor(i / 9),
-      }));
-    }
-
-    function gridTarget(p) {
-      // target position in a synthetic "table" structure at center-right
-      const cols = 10, rows = 9;
-      const gw = Math.min(w * 0.34, 560 * devicePixelRatio);
-      const gh = gw * 0.62;
-      const ox = w * 0.62 - gw / 2;
-      const oy = h * 0.46 - gh / 2;
-      return {
-        x: ox + (p.col % cols) * (gw / (cols - 1)),
-        y: oy + (p.row % rows) * (gh / (rows - 1)),
-      };
-    }
-
-    let t = 0;
-    function frame() {
-      t += 0.008;
-      ctx.clearRect(0, 0, w, h);
-      // cycle: 0-0.55 free drift, 0.55-0.8 form grid, 0.8-1 dissolve
-      const cycle = (t % 1);
-      const forming = cycle > 0.5 && cycle < 0.85;
-      const pull = cycle <= 0.5 ? 0 : cycle >= 0.85 ? 0 : Math.sin(((cycle - 0.5) / 0.35) * Math.PI);
-
-      particles.forEach((p) => {
-        if (!reduced) {
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x < 0 || p.x > w) p.vx *= -1;
-          if (p.y < 0 || p.y > h) p.vy *= -1;
-          if (forming) {
-            const g = gridTarget(p);
-            p.x += (g.x - p.x) * 0.028 * pull;
-            p.y += (g.y - p.y) * 0.028 * pull;
-          }
-        }
-        const alpha = 0.35 + 0.3 * Math.sin(t * 3 + p.phase);
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.hue === 'teal'
-          ? `rgba(0, 212, 170, ${alpha})`
-          : `rgba(59, 130, 246, ${alpha})`;
-        ctx.fill();
-      });
-
-      // connective lines when grid is formed
-      if (pull > 0.35) {
-        ctx.strokeStyle = `rgba(0, 212, 170, ${0.12 * pull})`;
-        ctx.lineWidth = devicePixelRatio * 0.6;
-        for (let i = 0; i < particles.length; i++) {
-          for (let j = i + 1; j < particles.length; j++) {
-            const a = particles[i], b = particles[j];
-            const dx = a.x - b.x, dy = a.y - b.y;
-            const d2 = dx * dx + dy * dy;
-            const max = 90 * devicePixelRatio;
-            if (d2 < max * max) {
-              ctx.beginPath();
-              ctx.moveTo(a.x, a.y);
-              ctx.lineTo(b.x, b.y);
-              ctx.stroke();
-            }
-          }
-        }
-      }
-      raf = requestAnimationFrame(frame);
-    }
-
-    resize();
-    init();
-    if (!reduced) {
-      frame();
-    } else {
-      // static render for reduced motion
-      ctx.clearRect(0, 0, w, h);
-      particles.forEach((p) => {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(0, 212, 170, 0.4)';
-        ctx.fill();
-      });
-    }
-    window.addEventListener('resize', () => {
-      cancelAnimationFrame(raf);
-      resize();
-      init();
-      if (!reduced) frame();
-    });
-  }
-
-  /* ---------- Active nav link ---------- */
-  const path = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.nav__links a, .mobile-menu a').forEach((a) => {
-    const href = a.getAttribute('href');
-    if (href === path || (path === '' && href === 'index.html')) {
-      a.classList.add('is-active');
-    }
+  /* ---------- Footer year ---------- */
+  document.querySelectorAll('[data-year]').forEach(function (el) {
+    el.textContent = String(new Date().getFullYear());
   });
 })();
